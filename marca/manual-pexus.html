@@ -1,0 +1,468 @@
+<title>Marca PEXUS Engenharia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: manual técnico em coluna única, com fichas de especificação (como folha de dados de equipamento) e mockups em grade. */
+:root{
+  --navy:#0E2A47; --gelo:#2BA8E0; --gelo-txt:#0F78AD; --ambar:#F29D38; --aco:#5B6B7A; --nevoa:#EEF3F7;
+  --bg:#F7F9FB; --surface:#FFFFFF; --fg:#13202D; --muted:#566573; --line:#D9E1E8; --accent:#0F78AD; --chip:#E4EEF5;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1622; --surface:#112131; --fg:#E6EDF3; --muted:#9AABBA; --line:#22374B; --accent:#5CC3F0; --chip:#17304A; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1622; --surface:#112131; --fg:#E6EDF3; --muted:#9AABBA; --line:#22374B; --accent:#5CC3F0; --chip:#17304A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.75rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0;max-width:68ch}
+.lbl{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+section{display:grid;gap:20px;padding-block:44px;border-top:1px solid var(--line)}
+.stack{display:grid;gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px;display:grid;gap:10px;align-content:start}
+ul,ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+li{max-width:68ch}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;padding:2px 8px;border-radius:3px;background:var(--chip);color:var(--fg)}
+.chip.hot{background:var(--ambar);color:#2A1700}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* hero */
+.hero{display:grid;gap:18px;padding-bottom:36px}
+.hero .lede{font-size:1.12rem;color:var(--muted)}
+.spec{display:flex;flex-wrap:wrap;gap:8px}
+/* logo board */
+.board{border-radius:6px;display:grid;place-items:center;padding:36px 20px;min-height:200px}
+.board.light{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.board.dark{background:var(--navy);color:#fff}
+.board.gelo{background:var(--nevoa);color:var(--navy)}
+.board svg{max-width:100%;height:auto}
+.cap{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+/* swatches */
+.sw{border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .c{height:96px}
+.sw .t{padding:12px;display:grid;gap:2px;font-size:.88rem}
+.sw .t b{font-family:var(--f-display)}
+.sw .t code{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+/* type */
+.typeA{font-family:var(--f-display);font-weight:800;font-size:2.4rem;letter-spacing:-.01em;line-height:1}
+.typeB{font-family:var(--f-body);font-size:1.05rem}
+.typeC{font-family:var(--f-mono);font-size:.95rem}
+/* mockups */
+.mock{background:var(--chip);border-radius:6px;padding:24px;display:grid;place-items:center;gap:12px}
+.mock svg{max-width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(10,30,50,.18))}
+/* scripts */
+.script{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 16px 16px;display:grid;gap:10px}
+.script pre{margin:0;white-space:pre-wrap;font-family:var(--f-body);font-size:.95rem;line-height:1.55}
+.script button{justify-self:start;font-family:var(--f-mono);font-size:.75rem;padding:6px 12px;border-radius:4px;border:1px solid var(--line);background:var(--chip);color:var(--fg);cursor:pointer}
+.script button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.alert{border:1px solid var(--ambar);background:color-mix(in srgb,var(--ambar) 12%,var(--surface));border-radius:6px;padding:20px;display:grid;gap:10px}
+.phase{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:0}
+.phase>div{min-width:0}
+@media (max-width:560px){.phase{grid-template-columns:1fr;gap:6px}}
+.do{color:#1E8A4C} .dont{color:#C2452D}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .do{color:#5BD08E} :root:not([data-theme="light"]) .dont{color:#F08A72}}
+:root[data-theme="dark"] .do{color:#5BD08E} :root[data-theme="dark"] .dont{color:#F08A72}
+</style>
+
+<!-- símbolo reutilizável: P de engenharia + linhas de descarga de ar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pxSym" viewBox="0 0 52 60">
+      <rect x="2" y="2" width="11" height="56" rx="1.5" fill="currentColor"/>
+      <path d="M13 7.5H32A14.5 14.5 0 0 1 32 36.5H13" fill="none" stroke="currentColor" stroke-width="5.5"/>
+      <path d="M13 15.75H31A6.25 6.25 0 0 1 31 28.25H13" fill="none" stroke="#2BA8E0" stroke-width="4.5"/>
+      <path d="M19 45H44M19 51H38M19 57H31" fill="none" stroke="#2BA8E0" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="lbl">Manual de marca e plano de captação · v1 · nov/2026</span>
+  <h1>PEXUS Engenharia</h1>
+  <p class="lede">Proposta de identidade visual, aplicações (cartão, uniforme, etiqueta, redes sociais) e um plano de marketing de 90 dias sem custo de mídia, para refrigeração e climatização residencial e comercial.</p>
+  <div class="spec">
+    <span class="chip">Split residencial</span><span class="chip">PMOC · Lei 13.589/2018</span><span class="chip">Projeto e carga térmica</span><span class="chip">Refrigeração comercial</span><span class="chip hot">Investimento em mídia: R$ 0</span>
+  </div>
+</header>
+
+<!-- 1 DIAGNÓSTICO -->
+<section id="diagnostico">
+  <span class="lbl">01 · Diagnóstico</span>
+  <h2>O que eu ajustaria no nome e na presença atual</h2>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Nome</h3>
+      <p>"PEXUS Engenharia e Soluções em Refrigeração e Climatização" é um bom nome para o contrato social, mas é longo demais para fachada, cartão e boca a boca.</p>
+      <ul>
+        <li><b>Nome fantasia:</b> PEXUS Engenharia</li>
+        <li><b>Descritor:</b> Refrigeração e Climatização</li>
+        <li><b>Assinatura:</b> "Engenharia que você sente no ar."</li>
+      </ul>
+      <p class="muted">"Engenharia" é o seu diferencial. A maior parte da concorrência é técnico autônomo sem ART, sem projeto e sem laudo. O nome tem que deixar isso claro logo de cara.</p>
+    </div>
+    <div class="panel">
+      <h3>Instagram e canais</h3>
+      <ul>
+        <li><b>@pexus_eng_sol</b> é difícil de falar e de lembrar ("sol" ainda confunde com energia solar). Se estiver livre, troque para <b>@pexusengenharia</b> ou <b>@pexus.eng</b>.</li>
+        <li>Use o mesmo nome em tudo: Instagram, Google, WhatsApp Business, Facebook e o domínio (pexusengenharia.com.br).</li>
+        <li>Antes de imprimir qualquer material, faça uma busca no <b>INPI</b> (classes 37 e 42) pela marca "PEXUS" e depois registre. Pagando como MEI/ME, a taxa tem desconto.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted">Não consegui abrir a logo atual daqui (o Instagram bloqueia o download). Se você me mandar o arquivo, comparo com a proposta abaixo e digo o que dá para aproveitar.</p>
+</section>
+
+<!-- 2 LOGO -->
+<section id="logo">
+  <span class="lbl">02 · Logotipo</span>
+  <h2>Proposta de símbolo: o "P" que sopra ar</h2>
+  <p>A haste e os arcos formam um <b>P</b>. Os dois arcos lembram as aletas de uma evaporadora, e as três linhas embaixo são o ar saindo do split. Ele continua legível em tamanho pequeno (foto de perfil, bordado no peito, adesivo de 3 cm) porque é feito de formas grossas e sem degradê.</p>
+  <div class="grid2">
+    <div class="board light">
+      <svg viewBox="0 0 360 90" width="360" role="img" aria-label="Logo PEXUS horizontal">
+        <use href="#pxSym" x="0" y="8" width="64" height="74"/>
+        <text x="80" y="54" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="46" letter-spacing="3" fill="currentColor">PEXUS</text>
+        <text x="82" y="76" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="500" font-size="11.5" letter-spacing="2.6" fill="#0F78AD">ENGENHARIA · REFRIGERAÇÃO · CLIMATIZAÇÃO</text>
+      </svg>
+    </div>
+    <div class="board dark">
+      <svg viewBox="0 0 360 90" width="360" role="img" aria-label="Logo PEXUS negativo">
+        <use href="#pxSym" x="0" y="8" width="64" height="74"/>
+        <text x="80" y="54" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="46" letter-spacing="3" fill="currentColor">PEXUS</text>
+        <text x="82" y="76" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="500" font-size="11.5" letter-spacing="2.6" fill="#7FD0F2">ENGENHARIA · REFRIGERAÇÃO · CLIMATIZAÇÃO</text>
+      </svg>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="board gelo"><svg viewBox="0 0 52 60" width="90" role="img" aria-label="Símbolo"><use href="#pxSym"/></svg></div>
+    <div class="board dark" style="min-height:160px">
+      <svg viewBox="0 0 120 120" width="120" role="img" aria-label="Avatar redes sociais"><circle cx="60" cy="60" r="60" fill="#0E2A47"/><use href="#pxSym" x="33" y="27" width="56" height="66" color="#fff"/></svg>
+    </div>
+    <div class="board light" style="min-height:160px">
+      <svg viewBox="0 0 200 120" width="180" role="img" aria-label="Versão empilhada"><use href="#pxSym" x="78" y="4" width="44" height="52"/><text x="100" y="90" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="2" fill="currentColor">PEXUS</text><text x="100" y="110" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="500" font-size="10" letter-spacing="3" fill="#0F78AD">ENGENHARIA</text></svg>
+    </div>
+  </div>
+  <p class="cap">Versões: horizontal (padrão) · negativo · símbolo isolado · avatar · empilhada (bordado, adesivo quadrado)</p>
+  <div class="grid2">
+    <div class="panel"><h3 class="do">Faça</h3><ul><li>Deixe uma área livre ao redor da logo com a largura da haste do P.</li><li>Tamanho mínimo: 25 mm de largura impressa ou 120 px na tela.</li><li>Use o negativo (branco) sobre fundo azul-marinho ou sobre fotos escuras.</li></ul></div>
+    <div class="panel"><h3 class="dont">Evite</h3><ul><li>Esticar, girar, aplicar sombra ou contorno.</li><li>Pôr a logo sobre foto de fundo poluído.</li><li>Trocar as cores ou a fonte do nome.</li></ul></div>
+  </div>
+  <p class="muted">Isto é um conceito pronto para validar. Para a gráfica e o bordado, o arquivo final precisa ser vetorizado com o texto convertido em curvas. Posso preparar essa versão assim que você aprovar.</p>
+</section>
+
+<!-- 3 CORES -->
+<section id="cores">
+  <span class="lbl">03 · Cores</span>
+  <h2>Paleta</h2>
+  <p>O azul-marinho transmite engenharia e confiança, e o azul-gelo representa o frio e o ar limpo. O âmbar é o calor: entra pouco, só para chamar atenção (preço, botão, "agende agora"). A regra é <b>60% marinho/branco, 30% gelo, 10% âmbar</b>.</p>
+  <div class="grid3">
+    <div class="sw"><div class="c" style="background:#0E2A47"></div><div class="t"><b>Azul PEXUS</b><code>#0E2A47 · RGB 14 42 71</code><code>CMYK 100 75 35 40 · Pantone ≈ 2965 C</code><span class="muted">Logo, uniforme, textos</span></div></div>
+    <div class="sw"><div class="c" style="background:#2BA8E0"></div><div class="t"><b>Azul Gelo</b><code>#2BA8E0 · RGB 43 168 224</code><code>CMYK 75 15 0 0 · Pantone ≈ 299 C</code><span class="muted">Ar, detalhes, ícones</span></div></div>
+    <div class="sw"><div class="c" style="background:#F29D38"></div><div class="t"><b>Âmbar Térmico</b><code>#F29D38 · RGB 242 157 56</code><code>CMYK 0 45 85 0 · Pantone ≈ 1495 C</code><span class="muted">Destaques e chamadas (10%)</span></div></div>
+    <div class="sw"><div class="c" style="background:#5B6B7A"></div><div class="t"><b>Cinza Aço</b><code>#5B6B7A · RGB 91 107 122</code><span class="muted">Textos secundários, calça</span></div></div>
+    <div class="sw"><div class="c" style="background:#EEF3F7"></div><div class="t"><b>Névoa</b><code>#EEF3F7 · RGB 238 243 247</code><span class="muted">Fundos claros</span></div></div>
+    <div class="sw"><div class="c" style="background:#FFFFFF"></div><div class="t"><b>Branco</b><code>#FFFFFF</code><span class="muted">Respiro, fundo de posts</span></div></div>
+  </div>
+  <p class="cap">Os códigos Pantone são aproximados: peça uma prova de cor na gráfica antes de imprimir em grande quantidade.</p>
+</section>
+
+<!-- 4 TIPOGRAFIA -->
+<section id="tipografia">
+  <span class="lbl">04 · Tipografia e tom de voz</span>
+  <h2>Fontes gratuitas (Google Fonts)</h2>
+  <div class="grid3">
+    <div class="panel"><span class="cap">Títulos · Archivo ExtraBold</span><div class="typeA">Ar limpo, conta menor.</div></div>
+    <div class="panel"><span class="cap">Textos · IBM Plex Sans</span><div class="typeB">Instalação com projeto, ART e garantia por escrito. Atendimento residencial e comercial.</div></div>
+    <div class="panel"><span class="cap">Dados técnicos · IBM Plex Mono</span><div class="typeC">12.000 BTU/h · R-32 · 220 V<br>NBR 16401 · ART nº 0000</div></div>
+  </div>
+  <div class="panel">
+    <h3>Como a PEXUS fala</h3>
+    <ul>
+      <li><b>Técnico, mas em português claro.</b> "Seu ar de 9.000 BTU/h está pequeno para esse quarto de 18 m² com sol à tarde" vale mais que "dimensionamento inadequado".</li>
+      <li><b>Mostra número.</b> Economia em kWh, BTU/h, data da próxima manutenção. Engenheiro prova com dado.</li>
+      <li><b>Sem promessa vazia.</b> Nada de "o melhor da cidade". Prefira "garantia de 90 dias por escrito" e "ART registrada no CREA".</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 APLICAÇÕES -->
+<section id="aplicacoes">
+  <span class="lbl">05 · Aplicações</span>
+  <h2>Cartão, uniforme, etiqueta e post</h2>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="mock">
+        <svg viewBox="0 0 450 250" width="420" role="img" aria-label="Cartão de visita frente">
+          <rect width="450" height="250" rx="8" fill="#0E2A47"/>
+          <path d="M0 210H450" stroke="#2BA8E0" stroke-width="2" opacity=".35"/>
+          <path d="M0 222H330M0 234H210" stroke="#2BA8E0" stroke-width="2" opacity=".35"/>
+          <use href="#pxSym" x="40" y="62" width="76" height="88" color="#fff"/>
+          <text x="134" y="114" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="50" letter-spacing="3" fill="#fff">PEXUS</text>
+          <text x="137" y="140" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="500" font-size="11" letter-spacing="2.4" fill="#7FD0F2">ENGENHARIA · REFRIGERAÇÃO · CLIMATIZAÇÃO</text>
+        </svg>
+        <svg viewBox="0 0 450 250" width="420" role="img" aria-label="Cartão de visita verso">
+          <rect width="450" height="250" rx="8" fill="#fff"/>
+          <rect x="0" y="0" width="10" height="250" fill="#2BA8E0"/>
+          <text x="40" y="56" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="24" fill="#0E2A47">Eng. Pedro [Sobrenome]</text>
+          <text x="40" y="78" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#5B6B7A">Engenheiro Mecânico · CREA-UF 000000000/D</text>
+          <g font-family="IBM Plex Sans, Arial, sans-serif" font-size="13" fill="#13202D">
+            <text x="40" y="122">WhatsApp (00) 00000-0000</text>
+            <text x="40" y="144">@pexusengenharia</text>
+            <text x="40" y="166">pexusengenharia.com.br</text>
+          </g>
+          <text x="40" y="214" font-family="IBM Plex Sans, Arial, sans-serif" font-size="10.5" fill="#5B6B7A">Instalação · Higienização · PMOC · Projetos · Câmaras frias</text>
+          <rect x="318" y="96" width="96" height="96" rx="4" fill="#EEF3F7" stroke="#0E2A47" stroke-width="1"/>
+          <g fill="#0E2A47"><rect x="328" y="106" width="22" height="22"/><rect x="382" y="106" width="22" height="22"/><rect x="328" y="160" width="22" height="22"/><rect x="360" y="138" width="8" height="8"/><rect x="372" y="150" width="8" height="8"/><rect x="384" y="164" width="8" height="8"/><rect x="396" y="140" width="8" height="8"/><rect x="360" y="170" width="8" height="8"/></g>
+          <text x="366" y="210" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#5B6B7A">QR → WhatsApp</text>
+        </svg>
+      </div>
+      <h3>Cartão de visita · 90 × 50 mm</h3>
+      <p class="muted">Couché 300 g com laminação fosca. Na frente, a marca; no verso, um QR Code que abre o WhatsApp com a mensagem "Olá, vim pelo cartão". Assim você sabe quantos clientes vieram do cartão.</p>
+    </div>
+
+    <div class="stack">
+      <div class="mock">
+        <svg viewBox="0 0 420 300" width="420" role="img" aria-label="Uniforme polo frente e costas">
+          <g transform="translate(10,20)">
+            <path d="M60 0 L20 18 L0 70 L34 84 L44 62 L44 250 L156 250 L156 62 L166 84 L200 70 L180 18 L140 0 Q100 26 60 0Z" fill="#0E2A47"/>
+            <path d="M60 0 Q100 26 140 0 L128 0 Q100 18 72 0Z" fill="#1B3D61"/>
+            <path d="M92 14 V58" stroke="#2BA8E0" stroke-width="2"/>
+            <use href="#pxSym" x="122" y="62" width="20" height="24" color="#fff"/>
+            <text x="132" y="98" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="7" letter-spacing=".6" fill="#fff">PEXUS</text>
+            <path d="M0 70 L34 84" stroke="#2BA8E0" stroke-width="4"/>
+            <path d="M200 70 L166 84" stroke="#2BA8E0" stroke-width="4"/>
+            <text x="100" y="275" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5B6B7A">FRENTE</text>
+          </g>
+          <g transform="translate(212,20)">
+            <path d="M60 0 L20 18 L0 70 L34 84 L44 62 L44 250 L156 250 L156 62 L166 84 L200 70 L180 18 L140 0 Q100 10 60 0Z" fill="#0E2A47"/>
+            <use href="#pxSym" x="80" y="58" width="40" height="46" color="#fff"/>
+            <text x="100" y="130" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="20" letter-spacing="2" fill="#fff">PEXUS</text>
+            <text x="100" y="146" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-size="7.5" letter-spacing="1.5" fill="#7FD0F2">REFRIGERAÇÃO E CLIMATIZAÇÃO</text>
+            <text x="100" y="200" text-anchor="middle" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600" font-size="10" fill="#fff">(00) 00000-0000</text>
+            <path d="M0 70 L34 84" stroke="#2BA8E0" stroke-width="4"/>
+            <path d="M200 70 L166 84" stroke="#2BA8E0" stroke-width="4"/>
+            <text x="100" y="275" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5B6B7A">COSTAS</text>
+          </g>
+        </svg>
+      </div>
+      <h3>Uniforme de campo</h3>
+      <ul>
+        <li><b>Polo ou camiseta dry-fit azul PEXUS</b> com símbolo bordado no peito esquerdo, faixa azul-gelo na manga e marca e WhatsApp nas costas. Nas costas a camisa faz propaganda enquanto você trabalha na escada.</li>
+        <li><b>Calça cargo cinza aço</b> (esconde sujeira) e botina de segurança.</li>
+        <li><b>Crachá</b> com foto, nome, "Engenheiro Mecânico" e número do CREA.</li>
+        <li><b>Sapatilha descartável e tapete de proteção</b> com a logo, usados na casa do cliente. Custa pouco e chama atenção.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="stack">
+      <div class="mock">
+        <svg viewBox="0 0 360 200" width="340" role="img" aria-label="Etiqueta de manutenção">
+          <rect width="360" height="200" rx="10" fill="#fff" stroke="#0E2A47" stroke-width="2"/>
+          <rect width="360" height="52" rx="10" fill="#0E2A47"/><rect y="40" width="360" height="12" fill="#0E2A47"/>
+          <use href="#pxSym" x="16" y="9" width="30" height="34" color="#fff"/>
+          <text x="56" y="34" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="20" letter-spacing="1.5" fill="#fff">PEXUS</text>
+          <text x="344" y="33" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#7FD0F2">CONTROLE DE MANUTENÇÃO</text>
+          <g font-family="IBM Plex Sans, Arial, sans-serif" font-size="12.5" fill="#13202D">
+            <text x="18" y="80">Serviço: ______________________</text>
+            <text x="18" y="104">Data: ___/___/____   Técnico: _______</text>
+          </g>
+          <rect x="18" y="118" width="324" height="34" rx="4" fill="#F29D38"/>
+          <text x="30" y="141" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="14" fill="#2A1700">PRÓXIMA MANUTENÇÃO: ___/___/____</text>
+          <text x="18" y="180" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600" font-size="13" fill="#0E2A47">WhatsApp (00) 00000-0000</text>
+          <text x="342" y="180" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5B6B7A">@pexusengenharia</text>
+        </svg>
+      </div>
+      <h3>Etiqueta de manutenção: o item que mais traz cliente de volta</h3>
+      <p class="muted">Adesivo vinil 9 × 5 cm colado na lateral da evaporadora ou da câmara fria. O cliente vê seu telefone e a data da próxima visita todo dia, e no comércio ela também serve de registro para o PMOC.</p>
+    </div>
+    <div class="stack">
+      <div class="mock">
+        <svg viewBox="0 0 300 300" width="300" role="img" aria-label="Modelo de post Instagram">
+          <rect width="300" height="300" fill="#0E2A47"/>
+          <circle cx="250" cy="40" r="110" fill="#2BA8E0" opacity=".14"/>
+          <text x="24" y="44" font-family="IBM Plex Mono, monospace" font-size="11" fill="#7FD0F2">DICA DE ENGENHEIRO #01</text>
+          <text font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="30" fill="#fff"><tspan x="24" y="96">Quantos BTU/h</tspan><tspan x="24" y="130">o seu quarto</tspan><tspan x="24" y="164">precisa?</tspan></text>
+          <rect x="24" y="186" width="160" height="30" rx="4" fill="#F29D38"/>
+          <text x="36" y="206" font-family="IBM Plex Sans, Arial, sans-serif" font-weight="600" font-size="12.5" fill="#2A1700">Arraste para calcular →</text>
+          <path d="M24 262H120M24 272H90" stroke="#2BA8E0" stroke-width="2.5" stroke-linecap="round"/>
+          <use href="#pxSym" x="238" y="238" width="38" height="44" color="#fff"/>
+        </svg>
+      </div>
+      <h3>Padrão de post</h3>
+      <p class="muted">Fundo azul PEXUS ou foto real do serviço, título em Archivo, no máximo uma chamada em âmbar e o símbolo sempre no canto inferior direito. Dá para montar no Canva gratuito: cadastre as cores e as fontes no "Kit de marca".</p>
+    </div>
+  </div>
+
+  <h3>Outros materiais, em ordem de prioridade</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Para quê</th><th>Custo estimado*</th><th>Quando</th></tr></thead>
+    <tbody>
+      <tr><td>Foto de perfil + capas dos destaques</td><td>Primeira impressão no Instagram e no Google</td><td class="num">R$ 0 (Canva)</td><td><span class="chip hot">Já</span></td></tr>
+      <tr><td>Modelo de orçamento e recibo em PDF</td><td>Passa profissionalismo e ajuda a fechar mais orçamentos</td><td class="num">R$ 0</td><td><span class="chip hot">Já</span></td></tr>
+      <tr><td>Assinatura de e-mail e catálogo no WhatsApp Business</td><td>Padronizar o atendimento</td><td class="num">R$ 0</td><td><span class="chip hot">Já</span></td></tr>
+      <tr><td>Etiquetas de manutenção (vinil)</td><td>Fazer o cliente voltar</td><td class="num">R$ 60–120 / 500 un.</td><td><span class="chip">Mês 1</span></td></tr>
+      <tr><td>Cartões de visita</td><td>Entregar a síndicos, lojas e parceiros</td><td class="num">R$ 80–150 / 1.000 un.</td><td><span class="chip">Mês 1</span></td></tr>
+      <tr><td>2 a 3 camisas bordadas</td><td>Aparência profissional e propaganda nas costas</td><td class="num">R$ 50–80 / un.</td><td><span class="chip">Mês 1</span></td></tr>
+      <tr><td>Adesivo de carro (portas ou vidro traseiro)</td><td>Outdoor que anda pela cidade</td><td class="num">R$ 150–400</td><td><span class="chip">Mês 2–3</span></td></tr>
+      <tr><td>Ímã de geladeira</td><td>Lembrança deixada após o serviço residencial</td><td class="num">R$ 100–200 / 500 un.</td><td><span class="chip">Mês 3</span></td></tr>
+      <tr><td>Apresentação comercial em PDF (PMOC)</td><td>Abordagem de clínicas, academias e condomínios</td><td class="num">R$ 0</td><td><span class="chip">Mês 1</span></td></tr>
+      <tr><td>Bolsa de ferramentas e jaleco com logo</td><td>Imagem em obras comerciais</td><td class="num">variável</td><td><span class="chip">Depois</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">*Faixas típicas de gráficas online. Confira o preço na sua cidade. Os itens "Já" não custam nada; os do Mês 1 podem ser pagos com os primeiros serviços.</p>
+</section>
+
+<!-- 6 PLANO -->
+<section id="plano">
+  <span class="lbl">06 · Plano de captação · 90 dias · sem verba de mídia</span>
+  <h2>Onde estão os clientes e como chegar até eles</h2>
+  <p>Sem verba para anúncios, o cliente vai chegar por três caminhos: <b>Google</b> (quem já está procurando), <b>indicação</b> (quem já confia em você) e <b>prospecção ativa B2B</b> (empresas que são obrigadas por lei a manter os aparelhos). E agora é a melhor época do ano: novembro a fevereiro é o pico de instalação e higienização antes e durante o verão.</p>
+
+  <div class="panel">
+    <div class="phase"><div><span class="lbl">Semana 1–2</span><h3>Base</h3></div><div><ul>
+      <li><b>Perfil da Empresa no Google</b>: é a ação mais importante. Categoria "Serviço de ar-condicionado", com raio de atendimento, horário, 15 fotos reais, lista de serviços e WhatsApp. Publique uma novidade por semana.</li>
+      <li><b>WhatsApp Business</b> com catálogo (higienização, instalação 9k/12k/18k, PMOC), mensagem de saudação, respostas rápidas e etiquetas (Orçamento / Fechado / Recorrente).</li>
+      <li><b>Instagram</b>: novo @, bio (modelo abaixo), link para o WhatsApp e destaques "Serviços", "Antes/Depois", "Avaliações", "PMOC" e "Sobre".</li>
+      <li>Cadastros gratuitos: Facebook, Bing Places, Apple Maps (Apple Business Connect) e Waze.</li>
+      <li>Conte para todos os seus contatos pessoais que você abriu a empresa. Grupos de condomínio e de bairro trazem os primeiros clientes.</li>
+    </ul></div></div>
+    <div class="phase"><div><span class="lbl">Semana 3–6</span><h3>Prova e indicação</h3></div><div><ul>
+      <li><b>Peça avaliação no Google em todo serviço</b>, no dia, com o link direto. Meta: 20 avaliações em 60 dias. É isso que coloca você no topo do Google Maps.</li>
+      <li><b>Fotos de antes e depois</b> de toda higienização (filtro, serpentina, bandeja). É o conteúdo que mais vende.</li>
+      <li><b>"Indicou, ganhou"</b>: cada indicação que fechar dá 15% de desconto na próxima higienização de quem indicou. Não sai dinheiro do caixa.</li>
+      <li><b>Etiqueta de manutenção</b> em todo aparelho atendido, mais um lembrete no WhatsApp 6 meses depois.</li>
+    </ul></div></div>
+    <div class="phase"><div><span class="lbl">Semana 4–12</span><h3>B2B e parcerias</h3></div><div><ul>
+      <li><b>PMOC</b>: a Lei 13.589/2018 obriga prédios de uso público e coletivo climatizados (clínicas, academias, escolas, escritórios, lojas, restaurantes) a ter Plano de Manutenção, Operação e Controle com responsável técnico habilitado. É aí que o seu título de engenheiro conta. Visite 5 estabelecimentos por semana com a apresentação e o cartão.</li>
+      <li><b>Síndicos e administradoras de condomínio</b>: ofereça manutenção das áreas comuns e preço especial para os moradores.</li>
+      <li><b>Lojas que vendem ar-condicionado sem instalação</b>, arquitetos, construtoras, eletricistas e marceneiros: indicação em troca de comissão ou de indicação de volta.</li>
+      <li><b>Refrigeração comercial</b>: padarias, açougues, mercadinhos e sorveterias. Quando a câmara para, o dono perde mercadoria, então ofereça um contrato de preventiva com atendimento prioritário.</li>
+    </ul></div></div>
+    <div class="phase"><div><span class="lbl">Contínuo</span><h3>Recorrência</h3></div><div><ul>
+      <li>Planilha ou etiquetas no WhatsApp com cada cliente, aparelho, BTU/h e data da próxima manutenção.</li>
+      <li>Contratos mensais e semestrais (comercial) dão receita previsível. Ofereça a todo cliente comercial.</li>
+      <li>Campanhas por época: <b>novembro a fevereiro</b> "Prepare o ar para o verão"; <b>abril e maio</b> "Higienização antes do inverno, menos alergia"; <b>agosto e setembro</b> "Instale antes da fila do calor".</li>
+    </ul></div></div>
+  </div>
+
+  <h3>Metas para acompanhar toda semana</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Indicador</th><th>Meta 30 dias</th><th>Meta 90 dias</th></tr></thead>
+    <tbody>
+      <tr><td>Avaliações no Google (nota ≥ 4,8)</td><td class="num">10</td><td class="num">30</td></tr>
+      <tr><td>Contatos (leads) por semana</td><td class="num">5</td><td class="num">15</td></tr>
+      <tr><td>Taxa de fechamento de orçamento</td><td class="num">40%</td><td class="num">50%</td></tr>
+      <tr><td>Clientes que vieram por indicação</td><td class="num">20%</td><td class="num">35%</td></tr>
+      <tr><td>Contratos comerciais/PMOC ativos</td><td class="num">1</td><td class="num">4</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Pergunte "Como você conheceu a PEXUS?" a todo cliente e anote. Sem isso não dá para saber qual canal funciona.</p>
+</section>
+
+<!-- 7 CONTEÚDO -->
+<section id="conteudo">
+  <span class="lbl">07 · Conteúdo · primeiras 4 semanas</span>
+  <h2>3 posts por semana, cerca de 1 hora de trabalho</h2>
+  <p>Grave tudo no celular, durante o serviço. Cinco tipos de post se revezam: <b>Educar</b> (dica de engenheiro), <b>Provar</b> (antes e depois, avaliação), <b>Bastidor</b> (o serviço sendo feito), <b>Autoridade</b> (ART, projeto, PMOC) e <b>Oferta</b>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Semana</th><th>Seg · Reels</th><th>Qua · Carrossel</th><th>Sex · Reels/Story</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Apresentação: "Sou engenheiro mecânico e abri a PEXUS. Veja o que muda no seu ar-condicionado."</td><td>Quantos BTU/h por m²? Tabela simples, com o alerta de sol e de pessoas no ambiente</td><td>Antes e depois de uma higienização, com o filtro sujo em close</td></tr>
+      <tr><td>2</td><td>3 sinais de que o seu split precisa de manutenção (cheiro, pingando, gelando pouco)</td><td>Inverter ou convencional? Quanto cada um gasta por mês, em kWh e em reais</td><td>Bastidor: a instalação certa, com vácuo na tubulação e teste de vazamento</td></tr>
+      <tr><td>3</td><td>"Por que o seu ar pinga dentro de casa" (dreno e caimento)</td><td>PMOC: quem é obrigado, o que acontece se não tiver e como a PEXUS resolve</td><td>Story: depoimento de cliente + oferta "Higienização pré-verão"</td></tr>
+      <tr><td>4</td><td>Erro de instalação que já vi: condensadora em local abafado</td><td>Checklist: 7 perguntas antes de comprar um ar-condicionado</td><td>Mostre a etiqueta de manutenção e explique a garantia por escrito</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Posts em vídeo com o seu rosto e uma explicação técnica simples fazem você ser visto como "o engenheiro do ar-condicionado da cidade". A concorrência normalmente não consegue fazer o mesmo.</p>
+</section>
+
+<!-- 8 SCRIPTS -->
+<section id="textos">
+  <span class="lbl">08 · Textos prontos</span>
+  <h2>Copie e use</h2>
+  <div class="grid2">
+    <div class="script"><span class="cap">Bio do Instagram</span><pre id="t1">Engenharia em refrigeração e climatização ❄️
+Instalação · Higienização · PMOC · Câmaras frias
+Projeto, ART e garantia por escrito
+📍 [Sua cidade] · Orçamento no WhatsApp 👇</pre><button type="button" data-copy="t1">Copiar</button></div>
+    <div class="script"><span class="cap">Saudação do WhatsApp Business</span><pre id="t2">Olá! Aqui é da PEXUS Engenharia 👋
+Para agilizar o orçamento, me conta:
+1) Qual serviço? (instalação, higienização, conserto, PMOC)
+2) Quantos aparelhos e de quantos BTU/h?
+3) Qual bairro?
+Respondo em seguida!</pre><button type="button" data-copy="t2">Copiar</button></div>
+    <div class="script"><span class="cap">Pedido de avaliação (envie no dia do serviço)</span><pre id="t3">Oi, [nome]! Obrigado pela confiança na PEXUS.
+Se ficou satisfeito, uma avaliação no Google ajuda muito uma empresa que está começando. Leva 30 segundos:
+[link curto da avaliação]
+A próxima manutenção recomendada é em [data]. Eu te lembro por aqui.</pre><button type="button" data-copy="t3">Copiar</button></div>
+    <div class="script"><span class="cap">Abordagem B2B: PMOC (presencial ou WhatsApp)</span><pre id="t4">Bom dia! Sou o Eng. Pedro, da PEXUS Engenharia.
+Estabelecimentos com ar-condicionado e atendimento ao público precisam ter o PMOC (Lei 13.589/2018), com responsável técnico e registro das manutenções. Isso costuma ser cobrado pela Vigilância Sanitária.
+Faço uma visita técnica gratuita, levanto os aparelhos e entrego uma proposta de contrato com o PMOC e a ART inclusos. Qual o melhor dia para eu passar aí?</pre><button type="button" data-copy="t4">Copiar</button></div>
+    <div class="script"><span class="cap">Lembrete de manutenção (6 meses depois)</span><pre id="t5">Oi, [nome]! Faz 6 meses da higienização do seu ar na PEXUS.
+Agora é a hora da próxima, para manter o ar limpo e o consumo baixo. Tenho horários na [dia] e na [dia]. Quer que eu reserve?</pre><button type="button" data-copy="t5">Copiar</button></div>
+    <div class="script"><span class="cap">Mensagem para parceiros (lojas, arquitetos)</span><pre id="t6">Olá, [nome]! Sou engenheiro mecânico e abri a PEXUS Engenharia, de climatização.
+Faço instalação com projeto e ART, e cuido do seu cliente como se fosse meu. Topa uma parceria? Indicação que fechar tem comissão de [x]% ou indicação de volta. Posso passar aí e deixar meus cartões?</pre><button type="button" data-copy="t6">Copiar</button></div>
+  </div>
+</section>
+
+<!-- 9 LEGAL -->
+<section id="legal">
+  <span class="lbl">09 · Antes de divulgar</span>
+  <div class="alert">
+    <h3>Verifique a parte legal, porque você é militar da ativa</h3>
+    <p>O Estatuto dos Militares (Lei 6.880/1980, art. 29) proíbe o militar da ativa de exercer comércio e de participar da administração ou gerência de empresa. Ele permite ser <b>sócio cotista</b> de sociedade limitada. Cada Força e cada estado (no caso de polícia ou bombeiro militar) tem regras próprias também para o exercício da profissão fora do quartel e para assumir a responsabilidade técnica no CREA.</p>
+    <ul>
+      <li>Consulte um advogado ou o jurídico da sua unidade <b>antes</b> de aparecer como "dono" em vídeos e no cartão.</li>
+      <li>Um caminho comum: um sócio administrador que não seja militar, com você como sócio cotista. A forma de exercer a responsabilidade técnica fica para validar com o advogado e o CREA.</li>
+      <li>Para emitir ART e assinar PMOC, a empresa precisa de registro no CREA, além do seu registro de engenheiro.</li>
+      <li>Para manusear fluido refrigerante é preciso ter cadastro no IBAMA (CTF) e seguir as regras de recolhimento de gás.</li>
+    </ul>
+    <p class="muted">Isto não é parecer jurídico. É um ponto de atenção para não ter problema funcional quando a marca começar a aparecer.</p>
+  </div>
+</section>
+
+<!-- 10 PRÓXIMOS -->
+<section id="proximos">
+  <span class="lbl">10 · O que eu preciso de você</span>
+  <h2>Para a versão 2</h2>
+  <ol>
+    <li>O arquivo da logo atual (PNG ou PDF), para eu comparar com a proposta.</li>
+    <li>Sua cidade e os bairros que você quer priorizar (para o Google e os textos).</li>
+    <li>Seu nome como deve sair no cartão, o número do CREA e o WhatsApp comercial.</li>
+    <li>Se aprova o símbolo do "P com ar" ou quer ver mais 2 alternativas.</li>
+    <li>Se já tem CNPJ e domínio, ou se quer ajuda com os passos de abertura e registro.</li>
+  </ol>
+</section>
+
+</div>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.dataset.copy); var txt=el.innerText;
+    var done=function(){btn.textContent='Copiado';setTimeout(function(){btn.textContent='Copiar'},1600)};
+    var fallback=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selecionado, use Ctrl+C'};
+    try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(e){fallback()}
+  });
+});
+</script>

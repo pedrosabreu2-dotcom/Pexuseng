@@ -7,7 +7,7 @@
 | 13/12 | Laís | Samsung 9.000 | 1/4" + 3/8" | 4 vias x 1,5 mm² |
 | 13/12 | Laís | Midea 12.000 | 1/4" + 3/8" | 4 vias x 1,5 mm² |
 
-Premissa: 3 m de tubulação por aparelho (a confirmar).
+Premissa: Mara e Tia Rose 2 m (mínimo confirmado: TCL 2 m, Midea AirVolution 9.000 2 m); Laís 3 m por aparelho (a confirmar).
 
 | Item | Qtd | Estimativa |
 |---|---|---|

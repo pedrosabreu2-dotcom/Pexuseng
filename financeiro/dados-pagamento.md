@@ -5,3 +5,9 @@
 - Favorecido: Pedro dos Santos Abreu
 
 Usar em todas as notas de cobrança e recibos.
+
+## Conta da empresa (a partir de dezembro/2026)
+
+- Todos os pagamentos e serviços passam pela conta da InfinitePay (separada da conta pessoal do Pedro).
+- Até novembro/2026 o dinheiro da PEXUS ficou misturado com a conta pessoal.
+- Confirmar se a chave Pix acima é a da InfinitePay.

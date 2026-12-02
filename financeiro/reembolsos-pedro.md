@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 27/11/2026 | Protetor térmico — freezer da Joyce | R$ 45,00 | Pendente — transferir em janeiro/2027 |
 | 02/12/2026 | Obramax — material (R$ 207,57) + ferramentas (R$ 31,89) | R$ 239,46 | Pendente — transferir em janeiro/2027, após o fechamento de dezembro |
-| | **Total pendente** | **R$ 284,46** | |
+| 02/12/2026 | Osmag Rio — material (R$ 261,60) + ferramenta (R$ 35,00) | R$ 296,60 | Pendente — transferir em janeiro/2027 |
+| | **Total pendente** | **R$ 581,06** | |
 
 Transferência: da conta da PEXUS (InfinitePay) para a conta pessoal do Pedro.

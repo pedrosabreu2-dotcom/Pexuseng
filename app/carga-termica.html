@@ -211,7 +211,9 @@ svg text{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;fill:v
 <div class="grid diag">
 <div class="fig-a panel">
 <div class="mbar" id="dbar"></div>
-<h2>Simulador do ciclo de refrigeração</h2>
+<div class="bar" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Simulador do ciclo de refrigeração</h2>
+<span class="bar"><button class="btn pri" id="b-play" aria-pressed="false">▶ Iniciar</button><button class="btn" id="b-stop" aria-pressed="true">■ Parar</button></span></div>
+<p class="note" id="sim-st" style="margin:0 0 8px">Animação parada. Digite as leituras do aparelho e toque em Iniciar para ver o fluido circulando.</p>
 <div class="fig" id="cyc" style="min-height:0;aspect-ratio:1000/600;border-radius:12px;overflow:hidden;background:#050d18"><canvas aria-label="Simulação animada do ciclo de refrigeração com o estado do fluido em cada trecho"></canvas></div>
 <div class="legend" style="flex-wrap:wrap;margin-top:10px"><span><i style="background:#FFD23F"></i>Vapor de alta</span><span><i style="background:#FF6B2C"></i>Líquido de alta</span><span><i style="background:#d4f6ff;outline:1px solid #38D3FF"></i>Líquido de baixa</span><span><i style="background:#38D3FF"></i>Vapor úmido de baixa</span><span><i style="background:#3DFFA0"></i>Vapor superaquecido</span></div>
 <ul class="pts" id="pts"></ul>
@@ -628,7 +630,7 @@ function diag(d){
  o.c=c;return o;
 }
 /* ---------- simulador animado do ciclo (canvas) ---------- */
-const SIM={o:null,t:0,last:0,fanE:0,fanC:0,run:false};
+const SIM={o:null,t:0,last:0,fanE:0,fanC:0,run:false,paused:true};
 const DW=1000,DH=600;
 const rows=(x0,x1,y0,n,dy,startRight)=>{const p=[];let right=startRight;for(let i=0;i<n;i++){const y=y0+i*dy;p.push(right?[x1,y]:[x0,y],right?[x0,y]:[x1,y]);right=!right}return p};
 const condPts=[[900,80],...rows(640,900,80,6,30,true).slice(1)];
@@ -736,6 +738,7 @@ function simDraw(){
  if(txt){const c=S.good?'#3DFFA0':'#FF6B2C';x.font=`800 ${fs}px Montserrat,sans-serif`;const tw=x.measureText(S.top).width,sz=tw>420?fs*420/tw:fs,w=Math.min(456,tw*sz/fs+36);x.fillStyle='rgba(10,26,47,.95)';x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.roundRect(655-w/2,6,w,fs+16,10);x.fill();x.stroke();T(S.top,655,fs+9,c,'center',sz,800)}
  const blink=Math.sin(SIM.t*6)>0;
  if(S.flood&&blink)T('Retorno de líquido ao compressor!',509,456,'#ff6b6b','center',fs,900);
+ if(SIM.paused)T('Animação parada',985,592,'#FFD23F','right',fs*.9,800);
  if(S.starv)T('Fim da serpentina: só vapor superaquecido',210,282+(S.frostE?20:0),'#3DFFA0','center',fs*.85);
 }
 function simLoop(ts){
@@ -744,8 +747,12 @@ function simLoop(ts){
  simDraw();requestAnimationFrame(simLoop);
 }
 function drawCycle(o){SIM.o=o;SIM.S=simState(o);simDraw();
- const vis=!$('#p-diag').hidden&&!document.hidden;if(vis&&!SIM.run){SIM.run=true;SIM.last=0;requestAnimationFrame(simLoop)}if(!vis)SIM.run=false}
+ const vis=!$('#p-diag').hidden&&!document.hidden&&!SIM.paused;if(vis&&!SIM.run){SIM.run=true;SIM.last=0;requestAnimationFrame(simLoop)}if(!vis)SIM.run=false}
 document.addEventListener('visibilitychange',()=>{if(SIM.o)drawCycle(SIM.o)});
+function simPlay(on){SIM.paused=!on;$('#b-play').setAttribute('aria-pressed',on);$('#b-stop').setAttribute('aria-pressed',!on);
+ $('#sim-st').textContent=on?'Animação rodando. Mude qualquer leitura e o fluido, o diagnóstico e os alertas mudam na hora.':'Animação parada. Os valores e o diagnóstico continuam valendo; toque em Iniciar para ver o fluido circulando.';
+ if(SIM.o){renderDiag()}}
+$('#b-play').onclick=()=>simPlay(true);$('#b-stop').onclick=()=>simPlay(false);
 function renderDiag(){
  const o=diag(D),un=D.un==='kpa'?'kPa':D.un;
  const cards=[['Evaporação',o.te,'°C',null],['Superaquecimento',o.sa,'K','sa'],['Condensação',o.tc,'°C',null],['Subresfriamento',o.sr,'K','sr'],['Ar: retorno − insufl.',o.dt,'K','dt'],['Retorno − evaporação',o.td,'K','td'],['Condensação − externo',o.ap,'K','ap'],['Corrente',o.amp,'%','amp']];

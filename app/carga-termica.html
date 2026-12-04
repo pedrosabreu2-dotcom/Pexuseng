@@ -28,7 +28,7 @@ nav button:focus-visible{outline:2px solid var(--gelo)}
 main{padding-block:22px 48px}
 .grid{display:grid;gap:20px}
 @media(min-width:960px){.proj{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"inp r1" "inp r2";align-items:start}.diag{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"fig inp" "res inp";align-items:start}.mbar{display:none!important}}
-.r1{grid-area:r1}.r2{grid-area:r2}.inp{grid-area:inp}.fig-a{grid-area:fig}.res{grid-area:res}
+@media(min-width:960px){.r1{grid-area:r1}.r2{grid-area:r2}.inp{grid-area:inp}.fig-a{grid-area:fig}.res{grid-area:res}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 12px;letter-spacing:.01em}
 h3{font-size:15px;font-weight:800;margin:18px 0 8px}
@@ -67,8 +67,8 @@ svg text{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;fill:v
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .warn{border-left:4px solid var(--ama);background:var(--bg);padding:10px 12px;border-radius:8px;font-size:14px;margin-top:8px}
 .warn.bad{border-color:var(--bad)}.warn.ok{border-color:var(--ver)}
-.mbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px}
-.mbar b{color:var(--gelo);white-space:nowrap}
+.mbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-weight:800;font-size:15px;margin-bottom:12px}
+.mbar b{color:var(--gelo);text-align:right}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
 .card{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 12px}
 .card.ok{border-left-color:var(--ver)}.card.lo{border-left-color:var(--gelo)}.card.hi{border-left-color:var(--lar)}
@@ -291,7 +291,7 @@ function calc(p){
 /* ---------- desenho: planta ---------- */
 function drawPlan(){
  const s=$('#plan svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const m=W<420?40:54,sc=Math.min((W-2*m)/P.C,(H-2*m)/P.L)||1,rw=P.C*sc,rh=P.L*sc,x0=(W-rw)/2,y0=(H-rh)/2;
+ const m=W<420?40:54,sc=Math.min((W-2*m)/P.C,(H-2*m-24)/P.L)||1,rw=P.C*sc,rh=P.L*sc,x0=(W-rw)/2,y0=(H-24-rh)/2;
  const col=t=>t==='ext'?'var(--lar)':t==='adj'?'var(--ama)':'var(--soft)',wd=t=>t==='ext'?8:t==='adj'?6:3;
  const seg={N:[x0,y0,x0+rw,y0],S:[x0,y0+rh,x0+rw,y0+rh],O:[x0,y0,x0,y0+rh],L:[x0+rw,y0,x0+rw,y0+rh]};
  let g=`<rect x="${x0}" y="${y0}" width="${rw}" height="${rh}" fill="color-mix(in srgb,var(--gelo) 10%,transparent)"/>`;
@@ -299,8 +299,8 @@ function drawPlan(){
   if(w.j>0){const len=(k==='N'||k==='S')?P.C:P.L,ww=Math.min(len*.8,w.j/1.2)*sc/2,cx=(a+c)/2,cy=(b+d)/2,h=(k==='N'||k==='S');
    g+=`<line x1="${h?cx-ww:cx}" y1="${h?cy:cy-ww}" x2="${h?cx+ww:cx}" y2="${h?cy:cy+ww}" stroke="var(--gelo)" stroke-width="12"/>`}}
  const lb=(x,y,t,r)=>`<text x="${x}" y="${y}" text-anchor="middle" ${r?`transform="rotate(${r} ${x} ${y})"`:''}>${t}</text>`;
- g+=lb(W/2,y0-16,`Norte · ${fmt(P.C,2)} m`)+lb(W/2,y0+rh+26,'Sul')+lb(x0-18,H/2,`Oeste · ${fmt(P.L,2)} m`,-90)+lb(x0+rw+20,H/2,'Leste',90);
- g+=`<text x="${W/2}" y="${H/2-4}" text-anchor="middle" style="font:400 26px Anton,Impact,sans-serif">${fmt(P.C*P.L,1)} m²</text>${lb(W/2,H/2+18,`${fmt(P.C*P.L*P.H,1)} m³ · ${P.pes} pessoa${P.pes==1?'':'s'}`)}`;
+ g+=lb(W/2,y0-16,`Norte · ${fmt(P.C,2)} m`)+lb(W/2,y0+rh+26,'Sul')+lb(x0-18,y0+rh/2,`Oeste · ${fmt(P.L,2)} m`,-90)+lb(x0+rw+20,y0+rh/2,'Leste',90);
+ const cy0=y0+rh/2;g+=`<text x="${W/2}" y="${cy0-4}" text-anchor="middle" style="font:400 26px Anton,Impact,sans-serif">${fmt(P.C*P.L,1)} m²</text>${lb(W/2,cy0+18,`${fmt(P.C*P.L*P.H,1)} m³ · ${P.pes} pessoa${P.pes==1?'':'s'}`)}`;
  g+=`<g transform="translate(${W-22},26)"><path d="M0 -14 L7 8 L0 3 L-7 8Z" fill="var(--lar)"/><text y="24" text-anchor="middle">N</text></g>`;
  g+=`<g transform="translate(10,${H-12})" style="font-size:12px"><rect y="-9" width="14" height="5" fill="var(--lar)"/><text x="18" y="-3" text-anchor="start" style="font-size:12px">ao sol</text><rect x="74" y="-9" width="14" height="5" fill="var(--ama)"/><text x="92" y="-3" style="font-size:12px">não climat.</text><rect x="172" y="-9" width="14" height="5" fill="var(--gelo)"/><text x="190" y="-3" style="font-size:12px">janela</text></g>`;
  s.innerHTML=g;
@@ -451,8 +451,8 @@ function drawCycle(o){
  const box=(y,c,n)=>`<rect x="${cx-cw/2}" y="${y-22}" width="${cw}" height="44" rx="8" fill="var(--panel)" stroke="${c}" stroke-width="3"/><path d="${coil(y)}" fill="none" stroke="${c}" stroke-width="3"/><text x="${cx}" y="${y<ym?y-32:y+42}" text-anchor="middle">${n}</text>`;
  g+=box(yt,red,'Condensador')+box(yb,blue,'Evaporador');
  for(let i=-1;i<=1;i++){g+=`<path d="M${cx+i*cw/3} ${yt-48} q6 -8 0 -16 q-6 -8 0 -16" fill="none" stroke="${red}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;g+=`<path d="M${cx+i*cw/3} ${yb+52} q6 6 0 12" fill="none" stroke="${blue}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`}
- g+=`<circle cx="${xr}" cy="${ym}" r="34" fill="var(--navy)" stroke="${red}" stroke-width="3"/><path d="M${xr-16} ${ym+10} L${xr+16} ${ym-2} M${xr-16} ${ym-2} L${xr+16} ${ym-14}" stroke="#fff" stroke-width="3" opacity=".7"/><text x="${xr-44}" y="${ym+5}" text-anchor="end">Compressor</text>`;
- g+=`<path d="M${xl-14} ${ym-16} L${xl+14} ${ym-16} L${xl-14} ${ym+16} L${xl+14} ${ym+16}Z" fill="var(--ama)" stroke="var(--navy)" stroke-width="2"/><text x="${xl+22}" y="${ym-2}">Expansão</text><text x="${xl+22}" y="${ym+14}" style="font-weight:600;font-size:12px">capilar ou válvula</text>`;
+ g+=`<circle cx="${xr}" cy="${ym}" r="34" fill="var(--navy)" stroke="${red}" stroke-width="3"/><path d="M${xr-16} ${ym+10} L${xr+16} ${ym-2} M${xr-16} ${ym-2} L${xr+16} ${ym-14}" stroke="#fff" stroke-width="3" opacity=".7"/><text x="${xr-44}" y="${W<560?ym-38:ym+5}" text-anchor="end">Compressor</text>`;
+ g+=`<path d="M${xl-14} ${ym-16} L${xl+14} ${ym-16} L${xl-14} ${ym+16} L${xl+14} ${ym+16}Z" fill="var(--ama)" stroke="var(--navy)" stroke-width="2"/><text x="${xl+22}" y="${ym+5}">Expansão</text>${W<560?'':`<text x="${xl+22}" y="${ym+21}" style="font-weight:600;font-size:12px">capilar ou válvula</text>`}`;
  const pn=(x,y,n,c)=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="var(--panel)" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:13px">${n}</text>`;
  g+=pn(xr,yb-28,1,'#0b6e99')+pn(xr,yt+28,2,red)+pn(xl,yt+28,3,'#e0782c')+pn(xl,yb-28,4,'#2aa5d6');
  s.innerHTML=g;
@@ -466,7 +466,7 @@ function renderDiag(){
  if(o.cap)h+=`<div class="card ${o.capP<80?'lo':'ok'}"><p>Capacidade medida no ar</p><b>${fmt(o.cap)} BTU/h</b><em>${fmt(o.capP)}% da nominal</em></div>`;
  $('#cards').innerHTML=h;
  $('#causes').innerHTML=o.c.slice(0,3).map((c,i)=>`<div class="cause ${i===0?'top':''}"><h4>${i===0?'':'Também possível: '}${esc(c.t)}</h4><p>${esc(c.p)}</p>${c.a?`<p style="margin-top:6px"><b>O que fazer:</b> ${esc(c.a)}</p>`:''}</div>`).join('');
- $('#dbar').innerHTML=`<span>Diagnóstico</span><b>${esc(o.c[0].t)}</b>`;
+ $('#dbar').innerHTML=`<b style="text-align:left">${esc(o.c[0].t)}</b>`;
  const v=(x,d=1)=>fmt(x,d);
  $('#pts').innerHTML=[['#0b6e99',1,`Sucção: ${D.ps??'—'} ${un} · tubo ${v(D.tsuc)} °C · SA ${v(o.sa)} K`],['#FF6B2C',2,`Descarga: ${D.pd??'—'} ${un} · condensa a ${v(o.tc)} °C`],['#e0782c',3,`Líquido: ${v(D.tliq)} °C · SR ${v(o.sr)} K`],['#2aa5d6',4,`Evaporador: ${v(o.te)} °C · ar ${v(D.tret)} → ${v(D.tins)} °C`]].map(([c,n,t])=>`<li><b style="background:${c}">${n}</b>${esc(t)}</li>`).join('');
  drawCycle(o);

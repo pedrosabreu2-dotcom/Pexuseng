@@ -27,7 +27,7 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 nav button:focus-visible{outline:2px solid var(--gelo)}
 main{padding-block:22px 48px}
 .grid{display:grid;gap:20px}
-@media(min-width:960px){.proj{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"inp r1" "inp r2";align-items:start}.diag{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"fig inp" "res inp";align-items:start}.mbar{display:none!important}}
+@media(min-width:960px){.proj{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"inp r1" "inp r2";align-items:start}.diag{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"fig inp" "res inp";align-items:start}.mbar{display:none!important}}
 @media(min-width:960px){.r1{grid-area:r1}.r2{grid-area:r2}.inp{grid-area:inp}.fig-a{grid-area:fig}.res{grid-area:res}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 12px;letter-spacing:.01em}
@@ -48,7 +48,7 @@ input:focus,select:focus{outline:2px solid var(--gelo);border-color:var(--gelo)}
 .btn.pri{background:var(--lar);border-color:var(--lar);color:#fff}
 .note{font-size:13px;color:var(--soft);margin:8px 0 0}
 .fig{position:relative;min-height:300px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 svg text{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
 .big{font:400 clamp(44px,6vw,64px)/1 Anton,Impact,sans-serif;white-space:nowrap}
 .big small{font-size:.4em;color:var(--soft)}
@@ -181,12 +181,13 @@ svg text{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;fill:v
 <div class="grid diag">
 <div class="fig-a panel">
 <div class="mbar" id="dbar"></div>
-<h2>Ciclo de refrigeração</h2>
-<div class="fig" id="cyc" style="min-height:360px"><svg></svg></div>
+<h2>Simulador do ciclo de refrigeração</h2>
+<div class="fig" id="cyc" style="min-height:0;aspect-ratio:1000/600;border-radius:12px;overflow:hidden;background:#050d18"><canvas aria-label="Simulação animada do ciclo de refrigeração com o estado do fluido em cada trecho"></canvas></div>
+<div class="legend" style="flex-wrap:wrap;margin-top:10px"><span><i style="background:#FFD23F"></i>Vapor de alta</span><span><i style="background:#FF6B2C"></i>Líquido de alta</span><span><i style="background:#d4f6ff;outline:1px solid #38D3FF"></i>Líquido de baixa</span><span><i style="background:#38D3FF"></i>Vapor úmido de baixa</span><span><i style="background:#3DFFA0"></i>Vapor superaquecido</span></div>
 <ul class="pts" id="pts"></ul>
 </div>
 <div class="inp panel">
-<h3>Exemplos para treino</h3>
+<h3>Simule um defeito</h3>
 <div class="bar" id="ex"></div>
 <h3>Sistema</h3>
 <div class="f">
@@ -403,8 +404,11 @@ const FX={ac:{td:[13,22],sa:[4,10],sr:[3,10],ap:[8,18],dt:[8,14]},cam:{td:[4,10]
 const EX={
  'Normal':{ref:'R-410A',ap:'ac',un:'psig',ps:118,tsuc:12,pd:380,tliq:39,text:33,tret:25,ur:55,tins:13,vaz:550,cap:12000,amp:4.6,ampn:5},
  'Falta de fluido':{ref:'R-410A',ap:'ac',un:'psig',ps:95,tsuc:14,pd:300,tliq:34,text:32,tret:25,ur:55,tins:18,vaz:550,cap:12000,amp:3.6,ampn:5},
- 'Filtro sujo':{ref:'R-410A',ap:'ac',un:'psig',ps:100,tsuc:1,pd:330,tliq:34,text:32,tret:25,ur:55,tins:9,vaz:300,cap:12000,amp:4.2,ampn:5},
- 'Condensadora suja':{ref:'R-410A',ap:'ac',un:'psig',ps:130,tsuc:14,pd:480,tliq:50,text:33,tret:25,ur:55,tins:15,vaz:550,cap:12000,amp:6,ampn:5}};
+ 'Filtro sujo (congelando)':{ref:'R-410A',ap:'ac',un:'psig',ps:88,tsuc:-3,pd:330,tliq:34,text:32,tret:25,ur:55,tins:8,vaz:300,cap:12000,amp:4.2,ampn:5},
+ 'Excesso de fluido':{ref:'R-410A',ap:'ac',un:'psig',ps:135,tsuc:9,pd:450,tliq:38,text:33,tret:25,ur:55,tins:15,vaz:550,cap:12000,amp:5.8,ampn:5},
+ 'Restrição no filtro':{ref:'R-410A',ap:'ac',un:'psig',ps:80,tsuc:12,pd:360,tliq:30,text:32,tret:25,ur:55,tins:19,vaz:550,cap:12000,amp:3.8,ampn:5},
+ 'Condensadora suja':{ref:'R-410A',ap:'ac',un:'psig',ps:130,tsuc:14,pd:480,tliq:50,text:33,tret:25,ur:55,tins:15,vaz:550,cap:12000,amp:6,ampn:5},
+ 'Compressor fraco':{ref:'R-410A',ap:'ac',un:'psig',ps:160,tsuc:22,pd:250,tliq:26,text:32,tret:25,ur:55,tins:20,vaz:550,cap:12000,amp:2.8,ampn:5}};
 let D={...EX['Normal']};
 $('#ex').innerHTML=Object.keys(EX).map(k=>`<button class="btn" data-ex="${k}">${k}</button>`).join('');
 $('#ex').onclick=e=>{const k=e.target.dataset.ex;if(!k)return;D={...EX[k]};fillDiag();renderDiag()};
@@ -436,27 +440,125 @@ function diag(d){
  if(!c.length||(c[0].pts<3&&bad<=1)){if(bad<=1)c.length=0;c.unshift({pts:9,t:ok>=4?'Sistema operando dentro da faixa':'Leituras insuficientes',p:ok>=4?'Pressões, superaquecimento, subresfriamento e ar dentro do esperado para a aplicação.':'Preencha sucção, temperatura do tubo de sucção e ar de retorno e insuflamento para um diagnóstico.',a:ok>=4?'Registre as leituras no relatório do cliente como referência para a próxima manutenção.':'',good:ok>=4})}
  o.c=c;return o;
 }
-function drawCycle(o){
- const s=$('#cyc svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const xl=W<480?46:70,xr=W-(W<480?46:70),yt=78,yb=H-78,ym=H/2,cw=Math.min(W*.42,320),cx=W/2;
- const red=css('--lar')||'#FF6B2C',blue=css('--gelo')||'#38D3FF';
- const coil=y=>{let d=`M${cx+cw/2-10} ${y}`;const n=7,st=(cw-20)/n;for(let i=0;i<n;i++)d+=`l${-st/2} -10 l${-st/2} 20 l0 -10`;return d};
- const line=(d,c,w=7)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/><path class="flow" d="${d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="3 15"/>`;
- let g=`<rect x="0" y="0" width="${W}" height="${ym}" fill="color-mix(in srgb,${red} 9%,transparent)"/><rect x="0" y="${ym}" width="${W}" height="${H-ym}" fill="color-mix(in srgb,${blue} 11%,transparent)"/>`;
- g+=`<text x="12" y="22" style="fill:var(--lar-ink)">Alta pressão</text><text x="12" y="${H-10}" style="fill:var(--gelo-ink)">Baixa pressão</text>`;
- g+=line(`M${xr} ${ym-34} L${xr} ${yt} L${cx+cw/2} ${yt}`,red);
- g+=line(`M${cx-cw/2} ${yt} L${xl} ${yt} L${xl} ${ym-16}`,'#ff9a52');
- g+=line(`M${xl} ${ym+16} L${xl} ${yb} L${cx-cw/2} ${yb}`,'#9fe6ff');
- g+=line(`M${cx+cw/2} ${yb} L${xr} ${yb} L${xr} ${ym+34}`,blue);
- const box=(y,c,n)=>`<rect x="${cx-cw/2}" y="${y-22}" width="${cw}" height="44" rx="8" fill="var(--panel)" stroke="${c}" stroke-width="3"/><path d="${coil(y)}" fill="none" stroke="${c}" stroke-width="3"/><text x="${cx}" y="${y<ym?y-32:y+42}" text-anchor="middle">${n}</text>`;
- g+=box(yt,red,'Condensador')+box(yb,blue,'Evaporador');
- for(let i=-1;i<=1;i++){g+=`<path d="M${cx+i*cw/3} ${yt-48} q6 -8 0 -16 q-6 -8 0 -16" fill="none" stroke="${red}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;g+=`<path d="M${cx+i*cw/3} ${yb+52} q6 6 0 12" fill="none" stroke="${blue}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`}
- g+=`<circle cx="${xr}" cy="${ym}" r="34" fill="var(--navy)" stroke="${red}" stroke-width="3"/><path d="M${xr-16} ${ym+10} L${xr+16} ${ym-2} M${xr-16} ${ym-2} L${xr+16} ${ym-14}" stroke="#fff" stroke-width="3" opacity=".7"/><text x="${xr-44}" y="${W<560?ym-38:ym+5}" text-anchor="end">Compressor</text>`;
- g+=`<path d="M${xl-14} ${ym-16} L${xl+14} ${ym-16} L${xl-14} ${ym+16} L${xl+14} ${ym+16}Z" fill="var(--ama)" stroke="var(--navy)" stroke-width="2"/><text x="${xl+22}" y="${ym+5}">Expansão</text>${W<560?'':`<text x="${xl+22}" y="${ym+21}" style="font-weight:600;font-size:12px">capilar ou válvula</text>`}`;
- const pn=(x,y,n,c)=>`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="var(--panel)" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:13px">${n}</text>`;
- g+=pn(xr,yb-28,1,'#0b6e99')+pn(xr,yt+28,2,red)+pn(xl,yt+28,3,'#e0782c')+pn(xl,yb-28,4,'#2aa5d6');
- s.innerHTML=g;
+/* ---------- simulador animado do ciclo (canvas) ---------- */
+const SIM={o:null,t:0,last:0,fanE:0,fanC:0,run:false};
+const DW=1000,DH=600;
+const rows=(x0,x1,y0,n,dy,startRight)=>{const p=[];let right=startRight;for(let i=0;i<n;i++){const y=y0+i*dy;p.push(right?[x1,y]:[x0,y],right?[x0,y]:[x1,y]);right=!right}return p};
+const condPts=[[900,80],...rows(640,900,80,6,30,true).slice(1)];
+const evapPts=[...rows(60,360,230,6,-30,true)];
+const SEG=[
+ {id:'disc',sp:1.7,pts:[[575,520],[985,520],[985,45],[900,45],[900,80]]},
+ {id:'cond',sp:1,pts:condPts},
+ {id:'rec',sp:.35,pts:[[900,230],[900,292],[700,292]]},
+ {id:'liq',sp:.6,pts:[[700,292],[430,292]]},
+ {id:'exp',sp:.9,pts:[[430,292],[430,230],[360,230]]},
+ {id:'evap',sp:1,pts:evapPts},
+ {id:'suc',sp:1.7,pts:[[360,80],[400,80],[400,30],[15,30],[15,580],[440,580],[440,556]]}];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+for(const s of SEG){s.L=[0];for(let i=1;i<s.pts.length;i++){const[a,b]=s.pts[i-1],[c,d]=s.pts[i];s.L.push(s.L[i-1]+Math.hypot(c-a,d-b))}s.len=s.L[s.L.length-1];
+ const n=Math.floor(s.len/9);s.par=Array.from({length:n},(_,i)=>({b:i*s.len/n,r:rnd(),j:rnd()}))}
+const at=(s,d)=>{d=((d%s.len)+s.len)%s.len;let i=1;while(i<s.L.length-1&&s.L[i]<d)i++;const[a,b]=s.pts[i-1],[c,e]=s.pts[i],f=(d-s.L[i-1])/((s.L[i]-s.L[i-1])||1);return[a+(c-a)*f,b+(e-b)*f]};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function simState(o){
+ const SA=Number.isFinite(o.sa)?o.sa:7,SR=Number.isFinite(o.sr)?o.sr:6,top=(o.c[0]&&o.c[0].t)||'';
+ const flood=SA<2,starv=SA>11,shF=flood?0:clamp(SA/18,.08,.78),floodLF=flood?clamp((2-SA)/2,.25,1)*.75:0;
+ const flash=SR<2,scF=flash?0:clamp(SR/22,.06,.6),restr=/Restrição/.test(top);
+ const flow=/Compressor/.test(top)?.35:/Restrição/.test(top)?.45:/Falta/.test(top)?.55:/Pouca vazão/.test(top)?.85:1;
+ return {SA,SR,flood,starv,shF,floodLF,flash,scF,restr,flow,top,good:!!(o.c[0]&&o.c[0].good),
+  dirtE:/Pouca vazão/.test(top),dirtC:/Condensação deficiente/.test(top),frostE:o.te<0,frostS:Number.isFinite(D.tsuc)&&D.tsuc<0,
+  level:flash?.12:SR>12?.9:.45};
 }
+/* estado do fluido em cada trecho: fração de líquido (lf), lado de alta (hi), vapor superaquecido (sh) */
+function fluid(id,s,S){
+ switch(id){
+  case 'disc':return{lf:0,hi:1,sh:1};
+  case 'cond':{const d=.12,end=S.flash?.7:1;return{lf:s<d?0:s<1-S.scF?(s-d)/(1-S.scF-d)*end:1,hi:1,sh:s<d}}
+  case 'rec':return{lf:S.flash?.7:1,hi:1};
+  case 'liq':return{lf:S.restr&&s>.22?.55:S.flash?.6:1,hi:1};
+  case 'exp':return{lf:.85,hi:0};
+  case 'evap':{const e=1-S.shF;return s<e?{lf:.85*(1-s/e)+S.floodLF*(s/e),hi:0}:{lf:0,hi:0,sh:1}}
+  case 'suc':return{lf:S.floodLF*(1-.4*s),hi:0,sh:!S.flood};
+ }
+}
+const COL={hv:'#FFD23F',hl:'#FF6B2C',hb:'#fff3c4',ll:'#d4f6ff',lw:'#38D3FF',ls:'#3DFFA0'};
+function simDraw(){
+ const cv=$('#cyc canvas');if(!cv||!SIM.o)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+ const dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const x=cv.getContext('2d'),k=Math.min(W/DW,H/DH),ox=(W-DW*k)/2,oy=(H-DH*k)/2,S=SIM.S,o=SIM.o,txt=W>=560,fs=clamp(13/k,11,20);
+ x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#050d18';x.fillRect(0,0,W,H);
+ x.setTransform(dpr*k,0,0,dpr*k,dpr*ox,dpr*oy);
+ const poly=(p,c,w,dash)=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.strokeStyle=c;x.lineWidth=w;x.lineJoin='round';x.lineCap='round';x.setLineDash(dash||[]);x.stroke();x.setLineDash([])};
+ const T=(t,a,b,c='#e8f1fa',al='center',sz=fs,w=700)=>{if(!txt)return;x.font=`${w} ${sz}px Montserrat,sans-serif`;x.textAlign=al;x.fillStyle=c;x.fillText(t,a,b)};
+ /* serpentinas: aletas e ventiladores */
+ const coil=(x0,x1,col,fan,dirt,frostTo)=>{
+  x.fillStyle='#0b1a2b';x.fillRect(x0-14,64,x1-x0+28,182);
+  const cxF=(x0+x1)/2;x.save();x.translate(cxF,155);x.rotate(fan);
+  for(let i=0;i<4;i++){x.rotate(Math.PI/2);x.beginPath();x.ellipse(0,-34,15,34,0.35,0,7);x.fillStyle=col;x.globalAlpha=.55;x.fill()}
+  x.globalAlpha=1;x.beginPath();x.arc(0,0,10,0,7);x.fillStyle='#9fb3c8';x.fill();x.restore();
+  x.strokeStyle='rgba(185,203,224,.35)';x.lineWidth=1.2;for(let a=x0-6;a<=x1+6;a+=7){x.beginPath();x.moveTo(a,66);x.lineTo(a,244);x.stroke()}
+  if(dirt){x.fillStyle='rgba(140,100,55,.55)';x.fillRect(x0-14,64,x1-x0+28,182);for(let i=0;i<70;i++){x.fillStyle='rgba(90,60,30,.7)';x.beginPath();x.arc(x0+((i*97)%(x1-x0)),70+((i*53)%170),2+(i%3),0,7);x.fill()}}
+ };
+ coil(60,360,'#38D3FF',SIM.fanE,S.dirtE);coil(640,900,'#FF6B2C',SIM.fanC,S.dirtC);
+ T('Evaporador',210,58);T('Condensador',770,58);
+ if(S.dirtE)T('Serpentina / filtro sujo',210,262,'#e0b07a','center',fs*.9);
+ if(S.dirtC)T('Condensadora suja',770,262,'#e0b07a','center',fs*.9);
+ /* tubulação */
+ const tube={disc:'#5a2a10',cond:'#5a2a10',rec:'#5a3010',liq:'#5a3010',exp:'#0d3b52',evap:'#0d3b52',suc:'#0d3b52'};
+ for(const s of SEG)poly(s.pts,tube[s.id],11);
+ /* gelo */
+ if(S.frostE){const e=SEG[5],end=S.flood?1:1-S.shF,p=[];for(let d=0;d<=e.len*end;d+=6)p.push(at(e,d));poly(p,'rgba(235,248,255,.55)',20);
+  x.fillStyle='rgba(235,248,255,.18)';x.fillRect(46,64,328,182);T('Gelo na serpentina',210,282,'#eaf8ff','center',fs*.9)}
+ if(S.frostS){poly(SEG[6].pts,'rgba(235,248,255,.6)',20);x.beginPath();x.arc(445,556,16,0,7);x.fillStyle='rgba(235,248,255,.7)';x.fill();T('Linha de sucção congelada',210,568,'#eaf8ff','center',fs*.9)}
+ else T('Linha de sucção',210,568,'#9fb3c8','center',fs*.9);
+ if(S.restr){const p=[];const s=SEG[3];for(let d=s.len*.22;d<s.len*.45;d+=5)p.push(at(s,d));poly(p,'rgba(235,248,255,.6)',18)}
+ /* partículas de fluido */
+ for(const s of SEG){const sp=s.sp*S.flow*60;for(const q of s.par){const d=q.b+SIM.t*sp,pos=((d%s.len)+s.len)%s.len,f=fluid(s.id,pos/s.len,S),liq=q.r<f.lf;
+   let c,r;if(f.hi){if(liq){c=COL.hl;r=4.2}else{c=s.id==='liq'||s.id==='rec'?COL.hb:COL.hv;r=3}}else{if(liq){c=COL.ll;r=4.6}else{c=f.sh?COL.ls:COL.lw;r=3}}
+   const[a,b]=at(s,d);x.beginPath();x.arc(a+(q.j-.5)*3,b+(q.r-.5)*3,r,0,7);x.fillStyle=c;x.fill()}}
+ /* tanque de líquido */
+ x.fillStyle='#16283c';x.strokeStyle='#5b7a96';x.lineWidth=2;x.beginPath();x.roundRect(705,262,240,60,30);x.fill();x.stroke();
+ x.save();x.beginPath();x.roundRect(705,262,240,60,30);x.clip();x.fillStyle='rgba(255,107,44,.55)';x.fillRect(705,322-60*S.level,240,60*S.level);x.restore();
+ T('Tanque de líquido',825,342,'#b9cbe0','center',fs*.9);
+ /* filtro secador */
+ x.fillStyle='#2d5f8a';x.beginPath();x.roundRect(640,281,44,22,8);x.fill();T('Filtro',662,322,'#b9cbe0','center',fs*.9);
+ if(S.restr)T('Filtro entupido',662,340,'#eaf8ff','center',fs*.9);
+ /* visor de líquido */
+ x.beginPath();x.arc(530,292,15,0,7);x.fillStyle='#0b1a2b';x.fill();x.lineWidth=4;x.strokeStyle='#9fb3c8';x.stroke();
+ const bub=S.flash||S.restr;x.beginPath();x.arc(530,292,10,0,7);x.fillStyle=bub?'rgba(255,107,44,.35)':'rgba(255,107,44,.85)';x.fill();
+ if(bub)for(let i=0;i<5;i++){const a=SIM.t*3+i*1.3;x.beginPath();x.arc(530+Math.cos(a)*6,292+Math.sin(a*1.3)*6,2.4,0,7);x.fillStyle='#fff';x.fill()}
+ T(bub?'Visor: bolhas':'Visor',530,322,bub?'#FFD23F':'#b9cbe0','center',fs*.9);T('Linha de líquido',600,272,'#9fb3c8','center',fs*.9);
+ /* válvula de expansão e bulbo */
+ poly([[430,262],[430,250],[385,250],[385,80]],'#9fb3c8',1.5,[4,3]);x.fillStyle='#9fb3c8';x.fillRect(377,70,16,20);
+ x.fillStyle='#c98a2b';x.beginPath();x.moveTo(416,276);x.lineTo(444,276);x.lineTo(416,308);x.lineTo(444,308);x.closePath();x.fill();
+ x.beginPath();x.ellipse(430,262,20,7,0,0,7);x.fillStyle='#e04a4a';x.fill();T('Expansão',430,330,'#b9cbe0','center',fs*.9);
+ /* compressor e manômetros */
+ x.fillStyle='#14324d';x.strokeStyle='#38D3FF';x.lineWidth=2;x.beginPath();x.roundRect(445,468,128,96,14);x.fill();x.stroke();
+ x.fillStyle='#0A1A2F';x.fillRect(470,490,78,26);T('PEXUS',509,509,'#38D3FF','center',15,900);T('Compressor',509,550,'#e8f1fa','center',fs*.85);
+ const gauge=(cx,cy,v,max,col,lab)=>{poly([[cx,cy+26],[cx,468]],'#5b7a96',3);x.beginPath();x.arc(cx,cy,26,0,7);x.fillStyle='#f3f7fb';x.fill();x.lineWidth=4;x.strokeStyle=col;x.stroke();
+  const a=Math.PI*.75+clamp(v/max,0,1)*Math.PI*1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*20,cy+Math.sin(a)*20);x.lineWidth=2.5;x.strokeStyle='#0A1A2F';x.stroke();T(lab,cx,cy-34,'#b9cbe0','center',fs*.85)};
+ const psig=v=>(toKpa(v,D.un)-101.325)/6.89476;
+ gauge(478,410,Number.isFinite(D.ps)?psig(D.ps):0,D.ref==='R-410A'||D.ref==='R-32'?250:150,'#38D3FF','Baixa');gauge(544,410,Number.isFinite(D.pd)?psig(D.pd):0,D.ref==='R-410A'||D.ref==='R-32'?650:400,'#FF6B2C','Alta');
+ /* mostradores digitais */
+ const un=D.un==='kpa'?'kPa':D.un,f1=v=>Number.isFinite(v)?fmt(v,1):'—';
+ const box=(bx,by,tit,col,ln)=>{if(!txt)return;x.fillStyle='rgba(10,26,47,.92)';x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.roundRect(bx,by,262,26+ln.length*fs*1.5,10);x.fill();x.stroke();
+  T(tit,bx+12,by+fs+6,col,'left',fs,900);ln.forEach(([a,b],i)=>{T(a,bx+12,by+fs*2.6+i*fs*1.5,'#b9cbe0','left',fs*.9,600);T(b,bx+250,by+fs*2.6+i*fs*1.5,'#fff','right',fs*.95,800)})};
+ box(32,380,'Lado de baixa','#38D3FF',[['Pressão',`${D.ps??'—'} ${un}`],['Evaporação',`${f1(o.te)} °C`],['Tubo de sucção',`${f1(D.tsuc)} °C`],['Superaquecimento',`${f1(o.sa)} K`]]);
+ box(704,370,'Lado de alta','#FF6B2C',[['Pressão',`${D.pd??'—'} ${un}`],['Condensação',`${f1(o.tc)} °C`],['Linha de líquido',`${f1(D.tliq)} °C`],['Subresfriamento',`${f1(o.sr)} K`]]);
+ T('Linha de descarga',800,550,'#9fb3c8','center',fs*.9);
+ /* faixa de status e alertas */
+ if(txt){const c=S.good?'#3DFFA0':'#FF6B2C';x.font=`800 ${fs}px Montserrat,sans-serif`;const tw=x.measureText(S.top).width,sz=tw>420?fs*420/tw:fs,w=Math.min(456,tw*sz/fs+36);x.fillStyle='rgba(10,26,47,.95)';x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.roundRect(655-w/2,6,w,fs+16,10);x.fill();x.stroke();T(S.top,655,fs+9,c,'center',sz,800)}
+ const blink=Math.sin(SIM.t*6)>0;
+ if(S.flood&&blink)T('Retorno de líquido ao compressor!',509,456,'#ff6b6b','center',fs,900);
+ if(S.starv)T('Fim da serpentina: só vapor superaquecido',210,282+(S.frostE?20:0),'#3DFFA0','center',fs*.85);
+}
+function simLoop(ts){
+ if(!SIM.run)return;const dt=Math.min(.05,(ts-(SIM.last||ts))/1000);SIM.last=ts;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){SIM.t+=dt;SIM.fanE+=dt*6*(SIM.S.dirtE?.3:1);SIM.fanC+=dt*7*(SIM.S.dirtC?.45:1)}
+ simDraw();requestAnimationFrame(simLoop);
+}
+function drawCycle(o){SIM.o=o;SIM.S=simState(o);simDraw();
+ const vis=!$('#p-diag').hidden&&!document.hidden;if(vis&&!SIM.run){SIM.run=true;SIM.last=0;requestAnimationFrame(simLoop)}if(!vis)SIM.run=false}
+document.addEventListener('visibilitychange',()=>{if(SIM.o)drawCycle(SIM.o)});
 function renderDiag(){
  const o=diag(D),un=D.un==='kpa'?'kPa':D.un;
  const cards=[['Evaporação',o.te,'°C',null],['Superaquecimento',o.sa,'K','sa'],['Condensação',o.tc,'°C',null],['Subresfriamento',o.sr,'K','sr'],['Ar: retorno − insufl.',o.dt,'K','dt'],['Retorno − evaporação',o.td,'K','td'],['Condensação − externo',o.ap,'K','ap'],['Corrente',o.amp,'%','amp']];

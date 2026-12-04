@@ -45,6 +45,9 @@ input:focus,select:focus{outline:2px solid var(--gelo);border-color:var(--gelo)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{font:700 14px Montserrat,sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer}
 .btn:hover{border-color:var(--gelo)}.btn:active{transform:translateY(1px)}
+.btn[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#tools.only3d [data-m],#tools.only3d #b-limpa{display:none}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl td{padding:7px 4px;border-bottom:1px solid var(--line)}.tbl td:last-child{text-align:right;font-weight:800;white-space:nowrap}
 .btn.pri{background:var(--lar);border-color:var(--lar);color:#fff}
 .note{font-size:13px;color:var(--soft);margin:8px 0 0}
 .fig{position:relative;min-height:300px}
@@ -112,7 +115,18 @@ svg text{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;fill:v
 <div class="r1 panel">
 <div class="mbar" id="mbar"></div>
 <h2 id="r-tit">Ambiente</h2>
-<div class="fig" id="plan" style="min-height:280px"><svg></svg></div>
+<div class="bar" id="tools" style="margin-bottom:8px">
+<button class="btn" data-m="mover" aria-pressed="true">Mover</button>
+<button class="btn" data-m="ev" aria-pressed="false">Evaporadora</button>
+<button class="btn" data-m="cd" aria-pressed="false">Condensadora</button>
+<button class="btn" data-m="rota" aria-pressed="false">Rota do tubo</button>
+<button class="btn" data-m="dr" aria-pressed="false">Dreno</button>
+<button class="btn" id="b-limpa">Limpar rota</button>
+<button class="btn pri" id="b-3d">Ver em 3D</button>
+</div>
+<div class="fig" id="plan" style="min-height:400px;border-radius:12px;overflow:hidden;border:1px solid var(--line)"><svg style="touch-action:none"></svg></div>
+<p class="note" id="tip"></p>
+<div class="legend" style="flex-wrap:wrap"><span><i style="background:var(--lar)"></i>Parede ao sol</span><span><i style="background:var(--ama)"></i>Não climatizado</span><span><i style="background:var(--gelo)"></i>Janela</span><span><i style="background:#1f9d55"></i>Tubulação</span><span><i style="background:var(--gelo-ink)"></i>Dreno</span><span>E1 evaporadora · C1 condensadora</span></div>
 <div class="res-top">
 <div><div class="note" style="margin:0">Carga térmica total (com segurança)</div><div class="big" id="r-btu"></div></div>
 <div class="chip">Equipamento indicado<strong id="r-eq"></strong></div>
@@ -162,9 +176,25 @@ svg text{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;fill:v
 <label>Fator de segurança<span class="u"><input id="fs" type="number" step="1" data-k="fs"><i>%</i></span></label>
 </div>
 <p class="note">Padrão Rio de Janeiro no verão: 35 °C e 50% externo, 24 °C e 50% interno (faixa de conforto da NBR 16401). Escritório: renovação de 27 m³/h por pessoa. Residência: 0 de renovação e cerca de 0,5 troca/h de infiltração.</p>
+<h3>Instalação e tubulação</h3>
+<div class="f">
+<label>Equipamento<select data-k="lay.eqSel" data-n><option value="0">Indicado pelo cálculo</option><option value="9000">9.000 BTU/h</option><option value="12000">12.000 BTU/h</option><option value="18000">18.000 BTU/h</option><option value="24000">24.000 BTU/h</option><option value="30000">30.000 BTU/h</option><option value="36000">36.000 BTU/h</option><option value="48000">48.000 BTU/h</option><option value="60000">60.000 BTU/h</option></select></label>
+<label>Altura da evaporadora<span class="u"><input type="number" step="0.1" data-k="lay.he"><i>m</i></span></label>
+<label>Altura da condensadora<span class="u"><input type="number" step="0.1" data-k="lay.hc"><i>m</i></span></label>
+<label>Condensadora em<select data-k="lay.mont"><option value="parede">Parede, com suporte</option><option value="chao">Chão, sobre base</option><option value="laje">Laje ou telhado</option></select></label>
+<label>Altura da saída do dreno<span class="u"><input type="number" step="0.1" data-k="lay.hd"><i>m</i></span></label>
+<label>Distância até o quadro<span class="u"><input type="number" step="1" data-k="lay.quadro"><i>m</i></span></label>
+<label>Acabamento<select data-k="lay.aparente" data-n><option value="0">Embutida na parede</option><option value="1">Aparente, com canaleta</option></select></label>
+</div>
+<p class="note">Alturas a partir do piso do ambiente. Condensadora na laje de cima: some o pé-direito (2,7 + 0,3 = 3,0 m). No andar de baixo, use valor negativo.</p>
 </div>
 
 <div class="r2 grid">
+<div class="panel"><h2>Tubulação e materiais</h2>
+<div class="kv" id="m-kv" style="margin-top:0"></div>
+<div class="scroll" style="margin-top:12px"><table class="tbl"><tbody id="m-list"></tbody></table></div>
+<div id="m-warn"></div>
+<p class="note">Bitolas, carga de fábrica e limites variam por marca: confira no manual do modelo instalado.</p></div>
 <div class="panel"><h2>Composição da carga</h2>
 <div class="legend"><span><i class="s"></i>Sensível</span><span><i class="l"></i>Latente (umidade)</span></div>
 <div class="rows" id="rows"></div>
@@ -257,7 +287,7 @@ const WN={N:'Norte',S:'Sul',L:'Leste',O:'Oeste'};
 
 const exemplo=()=>({id:'',nome:'Quarto casal',cliente:'Exemplo',uso:'Dormitório',C:4,L:3.2,H:2.7,parede:'tijolo',vidro:'simples',
 paredes:{N:{t:'ext',j:0,p:'sem'},S:{t:'cond',j:0,p:'sem'},L:{t:'adj',j:0,p:'sem'},O:{t:'ext',j:1.5,p:'cort'}},
-cob:'cond',pes:2,ativ:'dorm',ilu:6,eq:150,ren:0,ach:.5,te:35,ure:50,ti:24,uri:50,fs:10});
+cob:'cond',pes:2,ativ:'dorm',ilu:6,eq:150,ren:0,ach:.5,te:35,ure:50,ti:24,uri:50,fs:10,lay:defLay()});
 let P=exemplo();
 
 function calc(p){
@@ -289,23 +319,177 @@ function calc(p){
  return {A,V,it,Qs,Ql,Qt,Qf,btu,eq,fcs,agua,Vs,sup,Wi,We,cen,vaz,warns};
 }
 
-/* ---------- desenho: planta ---------- */
+/* ---------- planta interativa: ambiente, unidades e tubulação ---------- */
+const MG=1.9,ED={mode:'mover',drag:null,view:'2d',k:1,ox:0,oy:0};
+const EVW=b=>b<=9000?.8:b<=12000?.85:b<=18000?1:b<=24000?1.1:1.25;
+const CDW=b=>b<=12000?.78:b<=24000?.88:.98;
+function defLay(){return {ev:{w:'N',t:.5},cd:{x:2,y:-.55,w:'N'},rota:[],dr:null,he:2.2,hc:1.5,hd:0,mont:'parede',eqSel:0,aparente:0,quadro:8}}
+const LAY=()=>{if(!P.lay)P.lay=defLay();return P.lay};
+const eqBtu=()=>LAY().eqSel||(R&&R.eq)||9000;
+const evPos=()=>{const e=LAY().ev,t=Math.max(0,Math.min(1,e.t));return e.w==='N'?[t*P.C,0]:e.w==='S'?[t*P.C,P.L]:e.w==='O'?[0,t*P.L]:[P.C,t*P.L]};
+const inside=(x,y)=>x>0&&x<P.C&&y>0&&y<P.L;
+const nearest=d=>Object.keys(d).reduce((a,b)=>d[a]<d[b]?a:b);
+function snapEv(x,y){const w=nearest({N:Math.abs(y),S:Math.abs(P.L-y),O:Math.abs(x),L:Math.abs(P.C-x)}),len=(w==='N'||w==='S')?P.C:P.L,h=Math.min(.5,EVW(eqBtu())/2/len);
+ let t=(w==='N'||w==='S')?x/P.C:y/P.L;LAY().ev={w,t:Math.max(h,Math.min(1-h,t))}}
+function placeCd(x,y){const c=LAY().cd;
+ if(inside(x,y)){const w=nearest({N:y,S:P.L-y,O:x,L:P.C-x});c.w=w;if(w==='N'){c.x=x;c.y=-.55}else if(w==='S'){c.x=x;c.y=P.L+.55}else if(w==='O'){c.x=-.55;c.y=y}else{c.x=P.C+.55;c.y=y}}
+ else{const d={N:-y,S:y-P.L,O:-x,L:x-P.C},w=Object.keys(d).reduce((a,b)=>d[a]>d[b]?a:b);c.x=x;c.y=y;c.w=w;
+  if(d[w]<.9){if(w==='N')c.y=-.55;else if(w==='S')c.y=P.L+.55;else if(w==='O')c.x=-.55;else c.x=P.C+.55}}
+ c.x=Math.max(-MG+.45,Math.min(P.C+MG-.45,c.x));c.y=Math.max(-MG+.45,Math.min(P.L+MG-.45,c.y))}
+const DIAM=[[9000,'1/4"','3/8"'],[12000,'1/4"','3/8"'],[18000,'1/4"','1/2"'],[24000,'1/4"','5/8"'],[30000,'3/8"','5/8"'],[36000,'3/8"','3/4"'],[1e9,'3/8"','3/4"']];
+function mat(){
+ const L=LAY(),b=eqBtu(),[,ll,ls]=DIAM.find(d=>d[0]>=b),pts=[evPos(),...L.rota,[L.cd.x,L.cd.y]];
+ let hz=0;for(let i=1;i<pts.length;i++)hz+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+ const vt=Math.abs(L.he-L.hc),comp=Math.ceil((hz+vt+.6)*2)/2,pre=5,gpm=ll==='1/4"'?15:30,extra=Math.max(0,comp-pre)*gpm;
+ const lim=b<=12000?[15,8]:b<=24000?[25,12]:[30,15];
+ const dr=Math.ceil(((L.dr?Math.hypot(L.dr[0]-pts[0][0],L.dr[1]-pts[0][1])+Math.max(0,L.he-L.hd):hz+Math.max(0,L.he-L.hc))+.5)*2)/2;
+ const cabo=b<=12000?'4 × 1,5 mm²':b<=24000?'4 × 2,5 mm²':'4 × 4 mm²';
+ const [disj,bit]=b<=12000?['16 A','2,5 mm²']:b<=18000?['20 A','2,5 mm²']:b<=24000?['25 A','4 mm²']:['32 A','6 mm²'];
+ const sup=b<=12000?'400 mm':b<=18000?'450 mm':'500 mm',fita=Math.ceil(comp/4);
+ const items=[
+  [`Tubo de cobre ${ll} (linha de líquido)`,`${fmt(comp,1)} m`],[`Tubo de cobre ${ls} (linha de sucção)`,`${fmt(comp,1)} m`],
+  [`Isolamento elastomérico para tubo ${ll}`,`${fmt(comp,1)} m`],[`Isolamento elastomérico para tubo ${ls}`,`${fmt(comp,1)} m`],
+  ['Fita PVC de acabamento',`${fita} rolo${fita>1?'s':''}`],[`Cabo PP ${cabo} (interligação)`,`${Math.ceil(comp+1)} m`],
+  [`Cabo flexível ${bit} (alimentação, 3 condutores)`,`${Math.ceil(L.quadro*3)} m`],[`Disjuntor bipolar ${disj}`,'1'],
+  ['Mangueira de dreno cristal',`${fmt(dr,1)} m`],
+  ...(L.mont==='parede'?[[`Suporte mão francesa ${sup} (par)`,'1'],['Coxim de borracha','4'],['Bucha S10 + parafuso sextavado','4']]:L.mont==='laje'?[['Suporte de piso para condensadora','1'],['Coxim de borracha','4']]:[['Base de borracha para piso (par)','1']]),
+  ['Bucha S6 + parafuso (placa da evaporadora)','6'],
+  ...(L.aparente?[['Canaleta para split (barra de 2 m)',`${Math.ceil((hz+vt)/2)}`],['Curvas e terminais de canaleta','conforme a rota']]:[]),
+  ['Abraçadeira para tubulação',`${Math.ceil(comp/.8)}`],['Massa de calafetar','1'],
+  ...(extra>0?[['Fluido refrigerante adicional',`${fmt(extra)} g`]]:[])];
+ const w=[];
+ if(comp<2.5)w.push(['','Tubulação curta: confira o mínimo do fabricante (geralmente 2 a 3 m). Se precisar, deixe uma volta de sobra deitada, sem formar sifão.']);
+ if(comp>lim[0])w.push(['bad',`Comprimento acima do usual para ${fmt(b)} BTU/h (cerca de ${lim[0]} m). Confira o limite no manual.`]);
+ if(vt>lim[1])w.push(['bad',`Desnível de ${fmt(vt,1)} m, acima do usual (${lim[1]} m). Confira o manual.`]);
+ if(L.hc>L.he+.3)w.push(['','Condensadora acima da evaporadora: faça sifão na linha de sucção na base da subida para o óleo voltar ao compressor.']);
+ if(L.dr&&L.hd>L.he-.3)w.push(['bad','Saída do dreno alta demais: a mangueira precisa de caimento contínuo.']);
+ if(extra>0)w.push(['',`A carga de fábrica costuma cobrir ${pre} m. Acima disso, cerca de ${gpm} g por metro. Confira na etiqueta da condensadora.`]);
+ return {b,ll,ls,hz,vt,comp,extra,dr,items,warns:w,pts};
+}
+let M;
 function drawPlan(){
- const s=$('#plan svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const m=W<420?40:54,sc=Math.min((W-2*m)/P.C,(H-2*m-24)/P.L)||1,rw=P.C*sc,rh=P.L*sc,x0=(W-rw)/2,y0=(H-24-rh)/2;
+ const s=$('#plan svg'),W=s.clientWidth,H=s.clientHeight;if(!W||ED.view==='3d')return;
+ const L=LAY(),k=Math.min(W/(P.C+2*MG),H/(P.L+2*MG)),ox=(W-P.C*k)/2,oy=(H-P.L*k)/2,X=x=>ox+x*k,Y=y=>oy+y*k;Object.assign(ED,{k,ox,oy});
+ const b=eqBtu();let g='';
+ for(let x=Math.ceil(-ox/k);x<=(W-ox)/k;x++)g+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" stroke="var(--line)" stroke-width=".6"/>`;
+ for(let y=Math.ceil(-oy/k);y<=(H-oy)/k;y++)g+=`<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" stroke="var(--line)" stroke-width=".6"/>`;
  const col=t=>t==='ext'?'var(--lar)':t==='adj'?'var(--ama)':'var(--soft)',wd=t=>t==='ext'?8:t==='adj'?6:3;
- const seg={N:[x0,y0,x0+rw,y0],S:[x0,y0+rh,x0+rw,y0+rh],O:[x0,y0,x0,y0+rh],L:[x0+rw,y0,x0+rw,y0+rh]};
- let g=`<rect x="${x0}" y="${y0}" width="${rw}" height="${rh}" fill="color-mix(in srgb,var(--gelo) 10%,transparent)"/>`;
- for(const k of 'NSLO'){const [a,b,c,d]=seg[k],w=P.paredes[k];g+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col(w.t)}" stroke-width="${wd(w.t)}" stroke-linecap="square"/>`;
-  if(w.j>0){const len=(k==='N'||k==='S')?P.C:P.L,ww=Math.min(len*.8,w.j/1.2)*sc/2,cx=(a+c)/2,cy=(b+d)/2,h=(k==='N'||k==='S');
-   g+=`<line x1="${h?cx-ww:cx}" y1="${h?cy:cy-ww}" x2="${h?cx+ww:cx}" y2="${h?cy:cy+ww}" stroke="var(--gelo)" stroke-width="12"/>`}}
- const lb=(x,y,t,r)=>`<text x="${x}" y="${y}" text-anchor="middle" ${r?`transform="rotate(${r} ${x} ${y})"`:''}>${t}</text>`;
- g+=lb(W/2,y0-16,`Norte · ${fmt(P.C,2)} m`)+lb(W/2,y0+rh+26,'Sul')+lb(x0-18,y0+rh/2,`Oeste · ${fmt(P.L,2)} m`,-90)+lb(x0+rw+20,y0+rh/2,'Leste',90);
- const cy0=y0+rh/2;g+=`<text x="${W/2}" y="${cy0-4}" text-anchor="middle" style="font:400 26px Anton,Impact,sans-serif">${fmt(P.C*P.L,1)} m²</text>${lb(W/2,cy0+18,`${fmt(P.C*P.L*P.H,1)} m³ · ${P.pes} pessoa${P.pes==1?'':'s'}`)}`;
+ g+=`<rect x="${X(0)}" y="${Y(0)}" width="${P.C*k}" height="${P.L*k}" fill="color-mix(in srgb,var(--gelo) 10%,var(--panel))"/>`;
+ const seg={N:[0,0,P.C,0],S:[0,P.L,P.C,P.L],O:[0,0,0,P.L],L:[P.C,0,P.C,P.L]};
+ for(const w of 'NSLO'){const [a,c,e,f]=seg[w],pw=P.paredes[w];g+=`<line x1="${X(a)}" y1="${Y(c)}" x2="${X(e)}" y2="${Y(f)}" stroke="${col(pw.t)}" stroke-width="${wd(pw.t)}" stroke-linecap="square"/>`;
+  if(pw.j>0){const len=(w==='N'||w==='S')?P.C:P.L,hw=Math.min(len*.8,pw.j/1.2)/2,cx=(a+e)/2,cy=(c+f)/2,h=(w==='N'||w==='S');
+   g+=`<line x1="${X(h?cx-hw:cx)}" y1="${Y(h?cy:cy-hw)}" x2="${X(h?cx+hw:cx)}" y2="${Y(h?cy:cy+hw)}" stroke="var(--gelo)" stroke-width="10"/>`}}
+ const yd=Math.max(14,Y(-MG)+16),xd=Math.max(14,X(-MG)+16);
+ g+=`<line x1="${X(0)}" y1="${yd}" x2="${X(P.C)}" y2="${yd}" stroke="var(--soft)"/><line x1="${X(0)}" y1="${yd-5}" x2="${X(0)}" y2="${yd+5}" stroke="var(--soft)"/><line x1="${X(P.C)}" y1="${yd-5}" x2="${X(P.C)}" y2="${yd+5}" stroke="var(--soft)"/><text x="${X(P.C/2)}" y="${yd-6}" text-anchor="middle">${fmt(P.C,2)} m</text>`;
+ g+=`<line x1="${xd}" y1="${Y(0)}" x2="${xd}" y2="${Y(P.L)}" stroke="var(--soft)"/><text x="${xd-6}" y="${Y(P.L/2)}" text-anchor="middle" transform="rotate(-90 ${xd-6} ${Y(P.L/2)})">${fmt(P.L,2)} m</text>`;
+ g+=`<text x="${X(P.C/2)}" y="${Y(P.L/2)+4}" text-anchor="middle" style="font:400 22px Anton,Impact,sans-serif;fill:var(--soft)">${fmt(P.C*P.L,1)} m²</text>`;
  g+=`<g transform="translate(${W-22},26)"><path d="M0 -14 L7 8 L0 3 L-7 8Z" fill="var(--lar)"/><text y="24" text-anchor="middle">N</text></g>`;
- g+=`<g transform="translate(10,${H-12})" style="font-size:12px"><rect y="-9" width="14" height="5" fill="var(--lar)"/><text x="18" y="-3" text-anchor="start" style="font-size:12px">ao sol</text><rect x="74" y="-9" width="14" height="5" fill="var(--ama)"/><text x="92" y="-3" style="font-size:12px">não climat.</text><rect x="172" y="-9" width="14" height="5" fill="var(--gelo)"/><text x="190" y="-3" style="font-size:12px">janela</text></g>`;
+ /* dreno e tubulação */
+ M=mat();const pp=M.pts.map(([x,y])=>`${X(x)},${Y(y)}`).join(' ');
+ if(L.dr)g+=`<line x1="${X(M.pts[0][0])}" y1="${Y(M.pts[0][1])}" x2="${X(L.dr[0])}" y2="${Y(L.dr[1])}" stroke="var(--gelo-ink)" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="${X(L.dr[0])}" cy="${Y(L.dr[1])}" r="7" fill="var(--gelo)" stroke="var(--panel)" stroke-width="2"/>`;
+ g+=`<polyline points="${pp}" fill="none" stroke="#1f9d55" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
+ L.rota.forEach(([x,y])=>g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="var(--panel)" stroke="#1f9d55" stroke-width="3"/>`);
+ let li=0,lm=0;for(let i=1;i<M.pts.length;i++){const d=Math.hypot(M.pts[i][0]-M.pts[i-1][0],M.pts[i][1]-M.pts[i-1][1]);if(d>lm){lm=d;li=i}}
+ if(lm*k>40){const [a,c]=M.pts[li-1],[e,f]=M.pts[li];g+=`<text x="${X((a+e)/2)+8}" y="${Y((c+f)/2)-8}" style="fill:#1f9d55">${fmt(M.comp,1)} m</text>`}
+ /* evaporadora */
+ const [ex,ey]=evPos(),ew=EVW(b),hor=L.ev.w==='N'||L.ev.w==='S',dp=.22;
+ const erx=hor?ex-ew/2:(L.ev.w==='O'?0:P.C-dp),ery=hor?(L.ev.w==='N'?0:P.L-dp):ey-ew/2;
+ g+=`<rect x="${X(erx)}" y="${Y(ery)}" width="${(hor?ew:dp)*k}" height="${(hor?dp:ew)*k}" rx="3" fill="#fbfcfe" stroke="var(--navy)" stroke-width="2"/>`;
+ const tg=(x,y,t,c)=>`<rect x="${x-20}" y="${y-12}" width="40" height="24" rx="4" fill="var(--panel)" stroke="${c}" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle">${t}</text>`;
+ const io={N:[0,.75],S:[0,-.75],O:[.85,0],L:[-.85,0]}[L.ev.w];g+=tg(X(ex+io[0]),Y(ey+io[1]),'E1','var(--gelo-ink)');
+ /* condensadora */
+ const c=L.cd,cw=CDW(b),cd=.34,ch=c.w==='N'||c.w==='S';
+ g+=`<rect x="${X(c.x-(ch?cw:cd)/2)}" y="${Y(c.y-(ch?cd:cw)/2)}" width="${(ch?cw:cd)*k}" height="${(ch?cd:cw)*k}" rx="3" fill="#c7d3de" stroke="var(--navy)" stroke-width="2"/><circle cx="${X(c.x)}" cy="${Y(c.y)}" r="${Math.max(3,.12*k)}" fill="none" stroke="var(--navy)" stroke-width="1.5"/>`;
+ const oo={N:[0,-.65],S:[0,.65],O:[-.75,0],L:[.75,0]}[c.w]||[0,-.65];g+=tg(X(c.x+oo[0]),Y(c.y+oo[1]),'C1','#d6247a');
+ if(ED.mode==='mover')g+=`<rect x="${X(P.C)-5}" y="${Y(P.L/2)-16}" width="10" height="32" rx="4" fill="var(--lar)"/><rect x="${X(P.C/2)-16}" y="${Y(P.L)-5}" width="32" height="10" rx="4" fill="var(--lar)"/>`;
  s.innerHTML=g;
 }
+const TIP={mover:'Arraste as paredes leste e sul (alças laranja) para mudar o tamanho. Arraste as unidades, o dreno e os pontos da rota. Toque duas vezes num ponto da rota para apagá-lo.',
+ ev:'Toque perto da parede onde vai a evaporadora (E1).',cd:'Toque do lado de fora, onde vai a condensadora (C1).',
+ rota:'Toque para marcar por onde o tubo passa, da evaporadora até a condensadora. Toque em Mover para terminar.',dr:'Toque onde a água do dreno vai sair.'};
+function setMode(m){ED.mode=m;document.querySelectorAll('#tools [data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('#tip').textContent=TIP[m];
+ $('#plan svg').style.cursor=m==='mover'?'grab':'crosshair';drawPlan()}
+{
+ const sv=$('#plan svg');
+ const toM=e=>{const b=sv.getBoundingClientRect();return[(e.clientX-b.left-ED.ox)/ED.k,(e.clientY-b.top-ED.oy)/ED.k]};
+ const syncCL=()=>{$('#C').value=P.C;$('#L').value=P.L;document.querySelectorAll('.wall small').forEach((s,i)=>s.textContent=fmt(i<2?P.C:P.L,2)+' m')};
+ sv.addEventListener('pointerdown',e=>{const [x,y]=toM(e),L=LAY(),tol=16/ED.k,d=p=>Math.hypot(p[0]-x,p[1]-y),m=ED.mode;
+  if(m==='ev'){snapEv(x,y);setMode('mover');renderProj();return}
+  if(m==='cd'){placeCd(x,y);setMode('mover');renderProj();return}
+  if(m==='dr'){L.dr=[x,y];setMode('mover');renderProj();return}
+  if(m==='rota'){L.rota.push([x,y]);renderProj();return}
+  let h=null;L.rota.forEach((p,i)=>{if(!h&&d(p)<tol)h={t:'w',i}});
+  if(!h&&d(evPos())<Math.max(tol,EVW(eqBtu())/2))h={t:'ev'};
+  if(!h&&d([L.cd.x,L.cd.y])<Math.max(tol,.45))h={t:'cd'};
+  if(!h&&L.dr&&d(L.dr)<tol)h={t:'dr'};
+  if(!h&&Math.abs(x-P.C)<tol&&y>-tol&&y<P.L+tol)h={t:'C'};
+  if(!h&&Math.abs(y-P.L)<tol&&x>-tol&&x<P.C+tol)h={t:'L'};
+  if(h){ED.drag=h;sv.setPointerCapture(e.pointerId);sv.style.cursor='grabbing';e.preventDefault()}});
+ sv.addEventListener('pointermove',e=>{const h=ED.drag;if(!h)return;const [x,y]=toM(e),L=LAY();
+  if(h.t==='w')L.rota[h.i]=[x,y];else if(h.t==='ev')snapEv(x,y);else if(h.t==='cd'){L.cd.x=x;L.cd.y=y}else if(h.t==='dr')L.dr=[x,y];
+  else if(h.t==='C'){P.C=Math.max(1,Math.min(15,Math.round(x*20)/20));syncCL()}else if(h.t==='L'){P.L=Math.max(1,Math.min(15,Math.round(y*20)/20));syncCL()}
+  renderProj()});
+ const up=()=>{const h=ED.drag;if(!h)return;ED.drag=null;const L=LAY();if(h.t==='cd'||h.t==='C'||h.t==='L')placeCd(L.cd.x,L.cd.y);sv.style.cursor='grab';renderProj()};
+ sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+ sv.addEventListener('dblclick',e=>{const [x,y]=toM(e),L=LAY(),i=L.rota.findIndex(p=>Math.hypot(p[0]-x,p[1]-y)<16/ED.k);if(i>=0){L.rota.splice(i,1);renderProj()}});
+ $('#tools').addEventListener('click',e=>{const m=e.target.dataset.m;if(m)setMode(m)});
+ $('#b-limpa').onclick=()=>{LAY().rota=[];LAY().dr=null;renderProj()};
+ $('#b-3d').onclick=toggle3D;
+}
+function renderMat(){
+ const m=M||mat();
+ $('#m-kv').innerHTML=[['Equipamento',`${fmt(m.b)} BTU/h`],['Bitolas',`${m.ll} + ${m.ls}`],['Tubulação (cada linha)',`${fmt(m.comp,1)} m`],['Trecho horizontal',`${fmt(m.hz,1)} m`],['Desnível',`${fmt(m.vt,1)} m`],['Dreno',`${fmt(m.dr,1)} m`]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+ $('#m-list').innerHTML=m.items.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
+ $('#m-warn').innerHTML=m.warns.map(([c,t])=>`<div class="warn ${c}">${esc(t)}</div>`).join('');
+}
+/* ---------- vista 3D (three.js, carregado quando pedido) ---------- */
+let T3=null,T3q=0;
+const addScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function toggle3D(){
+ const to3=ED.view!=='3d';ED.view=to3?'3d':'2d';$('#b-3d').textContent=to3?'Voltar à planta':'Ver em 3D';$('#tools').classList.toggle('only3d',to3);
+ $('#plan svg').style.display=to3?'none':'';$('#tip').textContent=to3?'Arraste para girar, use dois dedos ou a roda do mouse para aproximar.':TIP[ED.mode];
+ if(!to3){if(T3){T3.r.setAnimationLoop(null);T3.r.domElement.style.display='none'}drawPlan();return}
+ try{st('Carregando 3D…');if(!window.THREE)await addScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
+  if(!THREE.OrbitControls)await addScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');st('')}
+ catch(e){st('Não foi possível carregar a vista 3D agora.');toggle3D();return}
+ build3D(true);
+}
+function label3D(t,c){const cv=document.createElement('canvas');cv.width=320;cv.height=80;const x=cv.getContext('2d');x.fillStyle='#fff';x.strokeStyle=c;x.lineWidth=8;x.beginPath();x.roundRect(6,6,308,68,12);x.fill();x.stroke();
+ x.fillStyle='#0A1A2F';x.font='800 34px Montserrat,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,160,42);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));s.scale.set(1.3,.325,1);s.renderOrder=9;return s}
+function build3D(cam){
+ if(ED.view!=='3d'||!window.THREE||!THREE.OrbitControls)return;const TH=THREE,box=$('#plan'),W=box.clientWidth,H=box.clientHeight;
+ if(!T3){const r=new TH.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));box.appendChild(r.domElement);
+  const sc=new TH.Scene(),cm=new TH.PerspectiveCamera(40,1,.1,200),ctl=new TH.OrbitControls(cm,r.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.49;
+  sc.add(new TH.HemisphereLight(0xffffff,0x8899aa,.9));const dl=new TH.DirectionalLight(0xffffff,.6);dl.position.set(6,12,9);sc.add(dl);T3={r,sc,cm,ctl,g:null};cam=true}
+ const {r,sc,cm,ctl}=T3;r.domElement.style.display='';r.setSize(W,H);cm.aspect=W/H;cm.updateProjectionMatrix();
+ const dk=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ sc.background=new TH.Color(dk?0x0f2034:0xeef3f8);
+ if(T3.g)sc.remove(T3.g);const g=new TH.Group();T3.g=g;sc.add(g);
+ const Mt=(c,o=1)=>new TH.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o>=1});
+ const B=(w,h,d,x,y,z,m,e)=>{const gm=new TH.BoxGeometry(w,h,d),b=new TH.Mesh(gm,m);b.position.set(x,y,z);g.add(b);if(e){const l=new TH.LineSegments(new TH.EdgesGeometry(gm),new TH.LineBasicMaterial({color:e}));l.position.copy(b.position);g.add(l)}return b};
+ const C=P.C,Lr=P.L,Hh=P.H,t=.15,L=LAY(),b=eqBtu(),mm=M||mat();
+ B(C+2*MG,.1,Lr+2*MG,C/2,-.1,Lr/2,Mt(dk?0x1b3048:0xe3eaf1));B(C+2*t,.1,Lr+2*t,C/2,-.0,Lr/2,Mt(0xb9c7d6),0x5b6b7a);
+ const front={S:1,L:1},wm=w=>Mt(P.paredes[w].t==='ext'?0xffe2cf:0xf3f7fb,front[w]?.12:1);
+ const W3={N:[C+2*t,t,C/2,-t/2,true],S:[C+2*t,t,C/2,Lr+t/2,true],O:[t,Lr,-t/2,Lr/2,false],L:[t,Lr,C+t/2,Lr/2,false]};
+ for(const w of 'NSOL'){const [a,c2,x,z,h]=W3[w];B(a,Hh,c2,x,Hh/2,z,wm(w),P.paredes[w].t==='ext'?0xFF6B2C:0x5b6b7a);const j=P.paredes[w].j;
+  if(j>0){const len=h?C:Lr,ww=Math.min(len*.8,j/1.2);B(h?ww:t+.03,1.2,h?t+.03:ww,x,1.6,z,Mt(0x38d3ff,.6))}}
+ const [ex,ez]=evPos(),ew=EVW(b),hor=L.ev.w==='N'||L.ev.w==='S',ix=L.ev.w==='O'?.13:L.ev.w==='L'?C-.13:ex,iz=L.ev.w==='N'?.13:L.ev.w==='S'?Lr-.13:ez;
+ B(hor?ew:.22,.3,hor?.22:ew,ix,L.he,iz,Mt(0xffffff),0x0A1A2F);B(hor?ew*.9:.03,.04,hor?.03:ew*.9,ix+(L.ev.w==='O'?.11:L.ev.w==='L'?-.11:0),L.he-.1,iz+(L.ev.w==='N'?.11:L.ev.w==='S'?-.11:0),Mt(0x9fb3c8));
+ const c=L.cd,cw=CDW(b),ch=c.w==='N'||c.w==='S',cy=L.hc+.3;B(ch?cw:.34,.6,ch?.34:cw,c.x,cy,c.y,Mt(0xdde6ee),0x0A1A2F);
+ const gr=new TH.Mesh(new TH.CylinderGeometry(.2,.2,.02,28),Mt(0x22364f));gr.position.set(c.x+(c.w==='O'?-.18:c.w==='L'?.18:0),cy,c.y+(c.w==='N'?-.18:c.w==='S'?.18:0));gr.rotation[ch?'x':'z']=Math.PI/2;g.add(gr);
+ if(L.mont==='parede')for(const s of [-.3,.3])B(ch?.04:.5,.04,ch?.5:.04,c.x+(ch?s*cw:0),L.hc-.02,c.y+(ch?0:s*cw),Mt(0x5b6b7a));
+ const P3=[[ix,L.he,iz],...L.rota.map(([x,y])=>[x,L.he,y]),[c.x,L.he,c.y],[c.x,cy,c.y]].map(p=>new TH.Vector3(...p));
+ const path=new TH.CurvePath();for(let i=1;i<P3.length;i++)if(P3[i].distanceTo(P3[i-1])>.01)path.add(new TH.LineCurve3(P3[i-1],P3[i]));
+ if(path.curves.length)g.add(new TH.Mesh(new TH.TubeGeometry(path,Math.max(8,path.curves.length*24),.045,10,false),Mt(0x1f9d55)));
+ if(L.dr){const d3=new TH.CurvePath(),a=new TH.Vector3(ix,L.he-.1,iz),m2=new TH.Vector3(L.dr[0],L.he-.12,L.dr[1]),z2=new TH.Vector3(L.dr[0],L.hd,L.dr[1]);d3.add(new TH.LineCurve3(a,m2));if(m2.distanceTo(z2)>.01)d3.add(new TH.LineCurve3(m2,z2));g.add(new TH.Mesh(new TH.TubeGeometry(d3,40,.018,8,false),Mt(0x38d3ff)))}
+ const le=label3D('E1','#0b6e99');le.scale.set(1.1,.275,1);le.position.set(ix,L.he+.4,iz);g.add(le);
+ const lc=label3D('C1','#d6247a');lc.scale.set(1.1,.275,1);lc.position.set(c.x,cy+.55,c.y);g.add(lc);
+ let bi=1,bd=0;for(let i=1;i<P3.length;i++){const d=P3[i].distanceTo(P3[i-1]);if(d>bd){bd=d;bi=i}}const mid=P3[bi].clone().add(P3[bi-1]).multiplyScalar(.5),lt=label3D(`LL ${mm.ll} · LS ${mm.ls}`,'#1f9d55');lt.scale.set(1.5,.375,1);lt.position.set(mid.x,mid.y-.35,mid.z);g.add(lt);
+ if(cam){cm.position.set(C/2+5.5,Hh+6.5,Lr/2+7);ctl.target.set(C/2,Hh/3,Lr/2);ctl.update()}
+ r.setAnimationLoop(()=>{ctl.update();r.render(sc,cm)});
+}
+const req3D=()=>{if(ED.view!=='3d'||T3q)return;T3q=requestAnimationFrame(()=>{T3q=0;build3D(false)})};
 
 /* ---------- desenho: carta psicrométrica ---------- */
 function drawPsy(r){
@@ -340,7 +524,7 @@ function renderProj(){
  $('#r-cen').textContent=`Horário crítico de sol nos vidros: ${r.cen==='tarde'?'tarde (fachada oeste)':'manhã (fachada leste)'}. Paredes com diferença de temperatura equivalente corrigida para ${P.te} °C externo e ${P.ti} °C interno.`;
  $('#h-kv').innerHTML=[['Fator de calor sensível',fmt(r.fcs,2)],['Água a retirar',`${fmt(r.agua,2)} L/h`],['Umidade externa',`${fmt(r.We*1000,1)} g/kg`],['Umidade interna',`${fmt(r.Wi*1000,1)} g/kg`],['Insuflamento',`${fmt(r.sup.T,1)} °C · ${fmt(Math.min(100,r.sup.ur))}%`],['Orvalho necessário',`${fmt(r.sup.td,1)} °C`]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
  $('#h-warn').innerHTML=r.warns.map(([c,t])=>`<div class="warn ${c}">${esc(t)}</div>`).join('');
- drawPlan();drawPsy(r);
+ drawPlan();drawPsy(r);M=mat();renderMat();req3D();
 }
 
 function wallsUI(){
@@ -353,7 +537,7 @@ const getK=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
 const setK=(o,p,v)=>{const ks=p.split('.'),last=ks.pop();ks.reduce((a,k)=>a[k],o)[last]=v};
 function fillProj(){wallsUI();document.querySelectorAll('#p-proj [data-k]').forEach(el=>{const v=getK(P,el.dataset.k);el.value=v??''})}
 $('#p-proj').addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;
- let v=el.type==='number'?parseFloat(el.value):el.value;if(el.type==='number'&&!Number.isFinite(v))v=0;setK(P,k,v);
+ const isN=el.type==='number'||'n' in el.dataset;let v=isN?parseFloat(el.value):el.value;if(isN&&!Number.isFinite(v))v=0;setK(P,k,v);
  if(k==='C'||k==='L')document.querySelectorAll('.wall small').forEach((s,i)=>s.textContent=fmt(i<2?P.C:P.L,2)+' m');
  renderProj()});
 
@@ -386,6 +570,9 @@ Ambiente: ${fmt(P.C,2)} × ${fmt(P.L,2)} × ${fmt(P.H,2)} m (${fmt(r.A,1)} m²)
 Carga: ${fmt(r.Qf)} W = ${fmt(r.btu)} BTU/h (${fmt(r.btu/12000,2)} TR), segurança de ${P.fs}%
 Sensível ${fmt(r.Qs)} W · Latente ${fmt(r.Ql)} W · FCS ${fmt(r.fcs,2)}
 Equipamento indicado: ${r.eq?fmt(r.eq)+' BTU/h':'sistema central'}
+
+Material (${fmt(M.b)} BTU/h, ${fmt(M.comp,1)} m de tubulação):
+${M.items.map(([a,b])=>'• '+a+': '+b).join('\n')}
 Eng. Mecânico Pedro Abreu · (21) 99799-0386`;
  try{await navigator.clipboard.writeText(t);st('Resumo copiado.')}catch(e){st('Não deu para copiar neste navegador.')}};
 
@@ -582,10 +769,10 @@ function show(id){tabs.forEach(t=>{const on=t.id===id;t.setAttribute('aria-selec
 tabs.forEach(t=>t.onclick=()=>show(t.id));
 document.querySelector('[role=tablist]').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true'),n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.id)});
 
-const ro=new ResizeObserver(()=>{if(R){drawPlan();drawPsy(R)}drawCycle(diag(D))});
+const ro=new ResizeObserver(()=>{if(R){drawPlan();drawPsy(R);req3D()}drawCycle(diag(D))});
 ['#plan','#psy','#cyc'].forEach(s=>ro.observe($(s)));
 
-fillProj();fillDiag();renderProj();renderDiag();
+fillProj();fillDiag();renderProj();renderDiag();setMode('mover');
 let aba='t-proj';try{aba=localStorage.getItem('pexus-aba')||aba}catch(e){}
 if(aba!=='t-proj'&&document.getElementById(aba))show(aba);
 

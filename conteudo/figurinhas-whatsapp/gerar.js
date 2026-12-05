@@ -38,14 +38,14 @@ const html=s=>`<!doctype html><meta charset=utf8><style>
 @font-face{font-family:A;src:url(${F}anton.woff2)}@font-face{font-family:M;font-weight:700;src:url(${F}montserrat-latin-700-normal.woff2)}@font-face{font-family:M;font-weight:900;src:url(${F}montserrat-latin-900-normal.woff2)}
 html,body{margin:0;background:transparent}#s{width:512px;height:512px;display:grid;place-items:center}
 .b{transform:rotate(${s.rot}deg);background:${s.bg};color:${s.fg};border:12px solid #fff;border-radius:44px;padding:26px 26px 30px;box-shadow:0 8px 0 rgba(0,0,0,.28),0 0 0 3px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;gap:8px;max-width:440px;text-align:center}
-svg{width:${s.big?150:118}px;height:${s.big?150:118}px;fill:none;stroke:${s.icc||s.fg};stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+svg{width:${s.big?130:100}px;height:${s.big?130:100}px;fill:none;stroke:${s.icc||s.fg};stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 h1{font:400 ${s.phone?52:s.sm?56:s.t.join('').length>9?70:86}px/0.98 A,Impact,sans-serif;margin:0;letter-spacing:.01em;white-space:nowrap}
 p{font:900 ${s.f==='14-siga'?36:30}px/1.1 M,sans-serif;margin:4px 0 0}
-img.sym{width:${s.f==='15-engenharia'?120:150}px}img.full{width:360px}
-.sn{position:absolute;font:400 40px A}
+img.sym{width:${s.f==='15-engenharia'?100:126}px}img.full{width:360px}
+.tel{display:flex;align-items:center;gap:8px;font:900 27px M,sans-serif;margin-top:8px;padding:6px 16px;border-radius:999px;background:${s.fg};color:${s.bg};white-space:nowrap}.tel svg{width:26px;height:26px;stroke:${s.bg};stroke-width:2.6}
 </style><div id=s><div class=b>
 ${s.logo==='sym'?`<img class=sym src="${D}sym.png">`:s.logo==='full'?`<img class=full src="${D}logo.png">`:`<svg viewBox="0 0 24 24">${I[s.ic]}</svg>`}
-<h1>${s.t.join('<br>')}</h1>${s.s?`<p>${s.s}</p>`:''}</div></div>`;
+<h1>${s.t.join('<br>')}</h1>${s.s?`<p>${s.s}</p>`:''}${s.phone?'':`<div class=tel><svg viewBox="0 0 24 24">${I.phone}</svg>(21) 99799-0386</div>`}</div></div>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:512,height:512}});fs.mkdirSync('png',{recursive:true});
 for(const s of S){fs.writeFileSync('t.html',html(s));await p.goto(D+'t.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(100);
  const fit=await p.$eval('.b',e=>{const r=e.getBoundingClientRect();return r.width<=500&&r.height<=500});if(!fit)console.log('NAO CABE',s.f);

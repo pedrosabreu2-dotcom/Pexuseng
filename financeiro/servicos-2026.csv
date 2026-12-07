@@ -1,3 +1,4 @@
 data,cliente,servico,equipamento,peca,valor_peca,mao_de_obra,total,observacao
 2026-11-27,Joyce,Troca do protetor térmico (retorno de garantia parcial),Freezer,Protetor térmico,50.00,70.00,120.00,Mão de obra com desconto de cliente; serviço anterior: troca de capacitor e protetor térmico há ~1 mês | Recebido via Pix
 2026-11-27,Giovannini,Empréstimo de material,—,Material emprestado,0.00,0.00,70.00,Recebido
+2026-12-02,Jefferson Silva,Troca de compressor,Geladeira Electrolux,"Compressor Embraco EM2S70CLP, filtro secador, válvula Schrader, R-600a",0.00,450.00,450.00,Peças inclusas no valor (sem valor de peça separado) | Recebido via Pix

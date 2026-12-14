@@ -10,4 +10,4 @@ Usar em todas as notas de cobrança e recibos.
 
 - Todos os pagamentos e serviços passam pela conta da InfinitePay (separada da conta pessoal do Pedro).
 - Até novembro/2026 o dinheiro da PEXUS ficou misturado com a conta pessoal.
-- Confirmar se a chave Pix acima é a da InfinitePay.
+- Chave Pix acima confirmada pelo Pedro em 14/12/2026 para cobrança dos clientes.

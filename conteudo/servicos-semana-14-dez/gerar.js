@@ -75,7 +75,10 @@ ${ph('midea9-evap.jpg',0,{t:'Evaporadora',p:'50% 35%'})}${ph('midea9-cond.jpg',0
 <ul class="ok" style="margin-top:34px;gap:20px;font-size:34px"><li>Vácuo abaixo de 500 mícrons</li><li>Teste de vazamento antes de liberar o gás</li><li>Medição de pressão e corrente na partida</li><li>Garantia de 90 dias por escrito</li></ul></div>
 <div style="background:#38D3FF;color:#05101E;border-radius:34px;padding:36px 44px"><p style="font-size:30px;font-weight:900;letter-spacing:3px">ORÇAMENTO PELO WHATSAPP</p><p style="font-family:A;font-size:104px;line-height:1.05">(21) 99799-0386</p><p style="font-size:28px;margin-top:6px">Eng. Mecânico Pedro Abreu · Pix ou cartão em até 5x</p></div>
 <img class="lg" src="${LOGO}" style="width:400px;margin-left:-14px;align-self:flex-start"></div>`];
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
-for(let i=0;i<S.length;i++){fs.writeFileSync(OUT+'/_t.html','<html><head><meta charset="utf-8"><style>'+css+'</style></head><body><div class="bg"></div>'+S[i]+foot(i+1)+'</body></html>');
-await p.goto('file://'+OUT+'/_t.html');await p.waitForTimeout(600);await p.screenshot({path:OUT+'/servicos-semana-'+(i+1)+'.png'});}
+const STORY=process.argv.includes('--story');const H=STORY?1920:1350;
+const wrap=(i)=>STORY?`<div class="bg"></div>${(i>0&&i<S.length-1)?`<img class="lg" src="${LOGO}" style="position:absolute;top:120px;left:50%;transform:translateX(-50%);width:420px">`:""}<div style="position:absolute;left:0;top:285px;width:1080px;height:1350px;overflow:hidden">${S[i]}${foot(i+1).replace('arraste →','toque →')}</div><p style="position:absolute;bottom:150px;width:100%;text-align:center;font-size:34px;color:#38D3FF;font-weight:900;letter-spacing:2px">WhatsApp (21) 99799-0386</p>`:`<div class="bg"></div>${S[i]}${foot(i+1)}`;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:H}});
+if(STORY)fs.mkdirSync(OUT+'/story',{recursive:true});
+for(let i=0;i<S.length;i++){fs.writeFileSync(OUT+'/_t.html','<html><head><meta charset="utf-8"><style>'+css+(STORY?'body{height:1920px}':'')+'</style></head><body>'+wrap(i)+'</body></html>');
+await p.goto('file://'+OUT+'/_t.html');await p.waitForTimeout(600);await p.screenshot({path:STORY?OUT+'/story/story-'+(i+1)+'.png':OUT+'/servicos-semana-'+(i+1)+'.png'});}
 fs.unlinkSync(OUT+'/_t.html');await b.close()})();

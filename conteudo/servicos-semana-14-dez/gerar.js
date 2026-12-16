@@ -55,7 +55,7 @@ ${['elgin-sala.jpg','area-tecnica.jpg','midea12-suite.jpg','tcl-evap.jpg'].map(f
 <div class="grid" style="grid-template-columns:1.15fr 1fr;grid-template-rows:380px 380px;margin-top:18px">
 ${ph('elgin-sala.jpg',0,{t:'Sala',p:'50% 25%'},'grid-row:1/3')}${ph('midea12-suite.jpg',0,{t:'Suíte',p:'70% 30%'})}${ph('area-tecnica.jpg',0,{t:'Área técnica',p:'50% 40%'})}</div>
 <ul class="mdl">
-<li><span class="loc">Sala</span><span class="m">Elgin Eco Inverter II · 24.000 BTUs<small>Split hi-wall inverter · R-32</small></span></li>
+<li><span class="loc">Sala</span><span class="m">Elgin Eco Inverter III · 24.000 BTUs<small>Split hi-wall inverter · R-32</small></span></li>
 <li><span class="loc">Suíte</span><span class="m">Midea Inverter Lite · 12.000 BTUs<small>42EBVCB12M5 / 38TBVCB12M5</small></span></li>
 <li><span class="loc">Escritório</span><span class="m">Samsung WindFree · 9.000 BTUs<small>AR09DYFAAWK · sem vento direto</small></span></li></ul></div>`,
 // 3 — residência 2: TCL

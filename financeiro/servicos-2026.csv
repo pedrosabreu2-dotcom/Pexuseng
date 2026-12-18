@@ -3,7 +3,8 @@ data,cliente,servico,equipamento,peca,valor_peca,mao_de_obra,total,observacao
 2026-11-27,Giovannini,Empréstimo de material,—,Material emprestado,0.00,0.00,70.00,Recebido
 2026-12-02,Jefferson Silva,Troca de compressor,Geladeira Electrolux,"Compressor Embraco EM2S70CLP, filtro secador, válvula Schrader, R-600a",0.00,450.00,450.00,Peças inclusas no valor (sem valor de peça separado) | Recebido via Pix
 2026-12-11,Wesley Carvalho,Reposição/reinstalação de chuveiro (reconexão na parede),Chuveiro Lorenzetti Acqua Ultra,—,0.00,80.00,80.00,A receber
-2026-12-11,Tia Nádia,Troca do ventilador da geladeira,Geladeira,Ventilador (Gelomaq),55.00,95.00,150.00,A receber
+2026-12-11,Tia Nádia,Troca do ventilador da geladeira,Geladeira,Ventilador (Gelomaq),55.00,95.00,150.00,Recebido via Pix na conta da empresa (18/12)
 2026-12-11,Tia Rose,Instalação de split 9.000 BTUs,Split Midea 9.000 BTUs,Material de instalação (2 m),267.00,450.00,717.00,Preço familiar | A receber
 2026-12-13,Laís,Instalação de 3 splits (9k + 12k + 24k),Samsung WindFree 9.000 + Midea Inverter Lite 12.000 + Elgin 24.000,Material de instalação (R$ 390 + 2 m cobre 1/4 e 3/8 + 5 m cabo PP 5x2.5),570.00,1850.00,2420.00,R$ 1.500 abatidos por troca de serviços (sem entrada de dinheiro) | Saldo a receber R$ 920
 2026-12-13,Mara,Instalação de split 12.000 BTUs,Split TCL BreezeIN AI 12.000 BTUs (TAC-12CTG3-INV),Material de instalação (2 m),267.00,450.00,717.00,Preço familiar | A receber
+2026-12-18,Alex,Limpeza de split 12.000 BTUs,Split 12k,,0.00,200.00,200.00,Recebido

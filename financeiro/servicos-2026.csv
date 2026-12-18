@@ -8,4 +8,4 @@ data,cliente,servico,equipamento,peca,valor_peca,mao_de_obra,total,observacao
 2026-12-13,Laís,Instalação de 3 splits (9k + 12k + 24k),Samsung WindFree 9.000 + Midea Inverter Lite 12.000 + Elgin 24.000,Material de instalação (R$ 390 + 2 m cobre 1/4 e 3/8 + 5 m cabo PP 5x2.5),570.00,1850.00,2420.00,QUITADO — valor integral (R$ 2.420) abatido de dívida pessoal do Pedro com a Laís; sem entrada de dinheiro na empresa
 2026-12-13,Mara,Instalação de split 12.000 BTUs,Split TCL BreezeIN AI 12.000 BTUs (TAC-12CTG3-INV),Material de instalação (2 m),267.00,450.00,717.00,Preço familiar | A receber
 2026-12-18,Alex,Limpeza de split 12.000 BTUs,Split 12k,,0.00,200.00,200.00,Recebido
-2026-12-18,Graça,Visita técnica / diagnóstico (compressor desarmando pelo térmico),Split York YKS09FCA G1 9.000 BTUs R-22,,0.00,100.00,100.00,Recebido
+2026-12-16,Graça,Visita técnica / diagnóstico (compressor desarmando pelo térmico),Split York YKS09FCA G1 9.000 BTUs R-22,,0.00,100.00,100.00,Recebido

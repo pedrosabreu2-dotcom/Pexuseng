@@ -42,7 +42,7 @@ const ph=(src,h,lb,style='')=>`<div class="ph" style="${h?'height:'+h+'px;':''}$
 const S=[
 // 1 — capa antes/depois
 `<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:6px">
-<div style="position:relative;overflow:hidden"><img src="${F}antes-1.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"><span class="lb" style="top:250px;bottom:auto;left:24px;font-size:30px">Antes</span></div>
+<div style="position:relative;overflow:hidden"><img src="${F}antes-capa.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%"><span class="lb" style="top:250px;bottom:auto;left:24px;font-size:30px">Antes</span></div>
 <div style="position:relative;overflow:hidden"><img src="${F}depois-1.jpg" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"><span class="lb" style="top:250px;bottom:auto;left:24px;font-size:30px;background:#38D3FF;color:#05101E">Depois</span></div></div>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(6,14,26,.0) 20%,rgba(6,14,26,.0) 45%,rgba(6,14,26,.92) 68%,#000 100%)"></div>
 <div class="pad" style="justify-content:flex-end;padding-bottom:150px">

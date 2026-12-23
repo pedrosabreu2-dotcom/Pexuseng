@@ -9,6 +9,7 @@
 | 13/12/2026 | Material das 3 instalações da Laís | R$ 390,00 | Pendente — transferir em janeiro/2027 |
 | 18/12/2026 | Material da instalação do Júnior — Osmag NFC-e 125.049 (R$ 590,30) + Elétrica Sol Lar (R$ 37,15) + cimento e conduíte (R$ 25,00) | R$ 652,45 | Pendente — transferir em janeiro/2027 |
 | 21/12/2026 | Obramax (BMB Caju, NFC-e 69.125) — massa para drywall 6 kg + fita de papel 150 m (drywall do Victor) | R$ 62,01 | Pendente — transferir em janeiro/2027 |
-| | **Total pendente** | **R$ 1.911,52** | |
+| 21/12/2026 | Obramax (BMB Caju, NFC-e 331.583) — material drywall/pintura (R$ 174,95) + ferramentas: tesoura p/ chapa, rolo, limitador de torque (R$ 66,39) | R$ 241,34 | Pendente — transferir em janeiro/2027 |
+| | **Total pendente** | **R$ 2.152,86** | |
 
 Transferência: da conta da PEXUS (InfinitePay) para a conta pessoal do Pedro.

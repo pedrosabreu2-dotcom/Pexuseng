@@ -34,3 +34,6 @@ Técnico em português claro; mostra número (kWh, BTU/h, data da próxima manut
 - **Etiqueta de manutenção** vinil 9×5 cm na evaporadora: serviço, data, técnico, faixa âmbar "PRÓXIMA MANUTENÇÃO", WhatsApp. Principal gerador de recorrência.
 - **Post:** fundo azul profundo/grafite ou foto real, título Montserrat, uma chamada âmbar, símbolo no canto inferior direito. Kit de marca no Canva.
 - Prioridade de materiais: grátis já (perfil, destaques, orçamento PDF, catálogo WhatsApp) → mês 1 (etiquetas R$60–120/500, cartões R$80–150/1000, 2–3 camisas R$50–80) → mês 2–3 (adesivo de carro R$150–400, ímã de geladeira).
+
+## Fundo padrão dos posts (aprovado em 01/01/2027)
+Todo post de feed e story usa o fundo descrito em `marca/modelo-post/README.md` (foto de ambiente do cartão no topo fundindo no preto, brilho azul embaixo, logo metálico no topo). Base de código: `conteudo/agenda-aberta-2027/gerar.js`.

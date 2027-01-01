@@ -8,3 +8,5 @@ Cores: Azul Profundo #0F2340 · Azul Aço #2F62A8 · Azul Gelo #5B95DB · Prata 
 Fontes: Montserrat (títulos/nome), IBM Plex Sans (texto), IBM Plex Mono (dados técnicos).
 
 > Conceito para validação. Antes de enviar à gráfica/bordado, converter os textos em curvas.
+
+- `modelo-post/` — fundo padrão de todos os posts e stories (aprovado em 01/01/2027). Ver README.

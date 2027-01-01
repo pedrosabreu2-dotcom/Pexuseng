@@ -29,7 +29,7 @@ const html=(H)=>`<html><head><style>${css(H)}</style></head><body><div class="fo
 <div class="tag">2027 CHEGOU</div>
 <h1>AGENDA<br><span>ABERTA</span></h1>
 <div class="sub">Já estamos agendando os serviços de janeiro.<br>Garanta seu horário antes do pico do verão.</div>
-<div class="chips"><div class="chip">Instalação de split</div><div class="chip">Limpeza e higienização</div><div class="chip">Manutenção e conserto</div><div class="chip">Carga de gás</div><div class="chip">Geladeira e freezer</div><div class="chip">PMOC para empresas</div></div>
+<div class="chips"><div class="chip">Instalação de split</div><div class="chip">Limpeza e higienização</div><div class="chip">Manutenção e conserto</div><div class="chip">Carga de gás</div><div class="chip">Geladeira e freezer</div><div class="chip">PMOC para empresas</div><div class="chip">Consultoria técnica</div><div class="chip">Visita técnica</div></div>
 <div class="cta">${wa}(21) 99799-0386</div>
 <div class="mini">Chame no WhatsApp e marque seu serviço • @pexus_eng_sol</div>
 ${H>1500?'<div style="height:140px"></div>':''}</div></body></html>`;
